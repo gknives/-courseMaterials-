@@ -1,0 +1,1193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="按模拟卷 40 道题复习 Linux。原题自测、参考答案、Bash 上机题解与课件页码对照。">
+<title>Linux备考手册</title>
+<style>
+:root{color-scheme:light;--paper:#fffefb;--bg:#f4f4ef;--ink:#202e2c;--muted:#566964;--green:#0b6354;--edge:#ccd8cf;--pale:#eaf2eb;--serif:'Source Han Serif SC','Noto Serif CJK SC','Songti SC','SimSun',serif;--sans:'Source Sans 3','Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif;--mono:'IBM Plex Mono',Consolas,monospace}*{box-sizing:border-box}html{scroll-padding:1.5rem}body{margin:0;color:var(--ink);background:var(--bg);font-family:var(--sans);line-height:1.8}a{color:var(--green);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #b17a23;outline-offset:3px}button,summary{font-family:inherit;cursor:pointer}.skip{position:absolute;top:-5em}.skip:focus{top:0;left:0;background:white;z-index:5}.layout{max-width:1330px;margin:auto;display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}.side{position:sticky;top:0;height:100vh;overflow:auto;padding:35px 22px 20px 14px}.brand{display:block;font-family:var(--serif);font-weight:700;font-size:21px;letter-spacing:1px;text-decoration:none;color:var(--ink);margin-bottom:20px}.side>summary{display:none}.nav-group{margin:0 0 20px}.nav-group p{font-weight:700;color:var(--muted);font-size:12px;letter-spacing:1.4px;margin:0 0 5px}.nav-group a{display:block;font-size:14px;text-decoration:none;color:#334a44;border-left:2px solid var(--edge);padding:3px 9px}.nav-group a:hover,.nav-group a[aria-current="location"]{color:var(--green);background:#e2ebe3;border-left-color:var(--green)}.print{border:1px solid #b7c6bd;border-radius:5px;background:transparent;padding:4px 12px;color:var(--ink)}main{min-width:0;background:var(--paper);border-inline:1px solid var(--edge)}article{padding:46px clamp(24px,4.6vw,76px) 100px;max-width:1020px;margin:auto}h1,h2,h3,h4{line-height:1.42;text-wrap:pretty}h1,h2{font-family:var(--serif);color:#163a30}h1{font-size:clamp(32px,4.4vw,59px);margin:0 0 12px;letter-spacing:.03em}h1+p{font-size:17px;color:var(--muted);margin-top:0;max-width:48em}section{padding-top:22px}h2{font-size:clamp(25px,3vw,36px);margin:30px 0 16px;padding-top:12px;border-top:2px solid var(--green)}section:first-of-type h2{font-size:24px;margin-top:6px}h3{font-size:22px;margin:35px 0 12px}h4{font-size:18px;color:#214d3e;margin:26px 0 9px}p{margin:11px 0}ul,ol{padding-inline-start:1.6em}li{margin:.15em 0}p[id^="q"]{padding-top:12px}p[id^="q"] strong{font-family:var(--mono);color:var(--green);font-size:.92em}p[id^="q"]+ul{list-style:none;padding:5px 16px;border-left:2px solid var(--edge);margin:8px 0 20px}code{font-family:var(--mono);font-size:.9em;background:#eef2eb;border-radius:3px;padding:.12em .32em;color:#28493c;overflow-wrap:anywhere}pre{font-family:var(--mono);font-size:14px;background:#183632;color:#f0f5ed;border-radius:6px;padding:16px 20px;line-height:1.65;overflow-x:auto;tab-size:4;margin:12px 0 15px}pre code{display:block;white-space:pre;background:transparent;padding:0;color:inherit;overflow-wrap:normal;font-size:inherit}pre:has(code.language-text){background:#f1f3ed;color:#283e33;border:1px solid var(--edge)}.table-scroll{width:100%;overflow-x:auto;margin:12px 0 24px}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.65}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--edge)}th{background:var(--pale);font-size:13px;color:#234a3c;letter-spacing:.025em}td:first-child{min-width:6em}section:first-of-type td:nth-child(1){width:25%}section:first-of-type td:nth-child(2){width:27%}pre:has(code.language-makefile){tab-size:4}section:has(>h2#written) td:nth-child(1){width:15%;white-space:nowrap}section:has(>h2#written) td:nth-child(2){width:14%}blockquote{margin:15px 0;padding:2px 16px;border-left:3px solid #b7bc85;background:#f7f8ee}img{display:block;max-width:100%;height:auto;margin:1rem auto}.section-nav{font-size:14px;color:var(--muted);margin:0 0 16px;line-height:2.1}.section-nav a{display:inline-block;margin:0 13px 0 0}.toplink{display:block;font-size:13px;text-align:right;margin:16px 0 0}.mobile{display:none}:target{scroll-margin-top:10px}p:target,h4:target{background:#fff5d8}.foot{font-size:12px;color:var(--muted);margin-top:30px}
+@media(max-width:820px){.layout{display:block}.side{display:none}.mobile{display:block;position:sticky;top:0;z-index:3;background:#f4f4effc;border-bottom:1px solid var(--edge);max-height:70vh;overflow:auto;padding:0 16px}.mobile summary{padding:10px 0;font-weight:700;color:var(--green)}.mobile .nav-group{margin:8px 0}.mobile nav{padding-bottom:14px}.mobile .nav-group a{font-size:14px}.mobile .print{display:none}main{border:0}article{padding:28px 18px 55px;font-size:16px}html{scroll-padding-top:54px}.table-scroll{margin-left:0}td,th{padding:7px 9px}table{font-size:14px}section:has(>h2#written) td:nth-child(1){white-space:normal}h3{font-size:20px}pre{font-size:13px}section:first-of-type td:nth-child(1){min-width:6.3em}}
+@media print{@page{margin:17mm 15mm}body,.layout,main,article{background:white;color:#111;display:block;border:none;max-width:none;padding:0;font-size:10.5pt}.side,.mobile,.section-nav,.toplink,.skip,.print{display:none!important}section{padding:0}section:not(:first-of-type){break-before:page}h1{font-size:28pt}h2{font-size:20pt}h3{font-size:15pt}h4{font-size:12pt}h2,h3,h4,p[id^="q"]{break-after:avoid}pre,table tr,blockquote{break-inside:avoid}pre,pre code{white-space:pre-wrap;background:#f3f4ee;color:#111;overflow:visible}a{color:#263f32}.table-scroll{overflow:visible}td,th{padding:4pt}thead{display:table-header-group}}
+</style>
+</head>
+<body><a class="skip" href="#book">跳到正文</a><div class="layout"><aside class="side"><a class="brand" href="#book">Linux备考手册</a><nav id="nav" aria-label="手册目录"><div class="nav-group"><p>备考导航</p><a href="#map">考点索引</a></div><div class="nav-group"><p>考点讲解</p><a href="#system">系统、内核与 Shell</a><a href="#files">路径、文件与 inode</a><a href="#permissions">身份与文件权限</a><a href="#vim">Vim 编辑</a><a href="#processes">进程、信号与作业</a><a href="#expansion">Bash 展开、引用与重定向</a><a href="#scripting">Bash 脚本与控制结构</a></div><div class="nav-group"><p>课程补充</p><a href="#interfaces">C 编程与系统接口</a><a href="#sources">按题回查课件</a><a href="#practice">课程编程练习</a></div><div class="nav-group"><p>模拟卷</p><a href="#paper">模拟卷自测</a><a href="#written">笔试参考答案</a><a href="#bash-solutions">Bash 上机题解</a></div></nav><button class="print" type="button" onclick="window.print()">打印手册</button></aside><details class="mobile"><summary>手册目录</summary><nav id="mobile-nav" aria-label="移动端目录"><div class="nav-group"><p>备考导航</p><a href="#map">考点索引</a></div><div class="nav-group"><p>考点讲解</p><a href="#system">系统、内核与 Shell</a><a href="#files">路径、文件与 inode</a><a href="#permissions">身份与文件权限</a><a href="#vim">Vim 编辑</a><a href="#processes">进程、信号与作业</a><a href="#expansion">Bash 展开、引用与重定向</a><a href="#scripting">Bash 脚本与控制结构</a></div><div class="nav-group"><p>课程补充</p><a href="#interfaces">C 编程与系统接口</a><a href="#sources">按题回查课件</a><a href="#practice">课程编程练习</a></div><div class="nav-group"><p>模拟卷</p><a href="#paper">模拟卷自测</a><a href="#written">笔试参考答案</a><a href="#bash-solutions">Bash 上机题解</a></div></nav></details><main><article id="book"><h1>Linux备考手册</h1>
+<p>先读七节考点讲解，遇到生疏的命令可以回查课件。学完后再做模拟卷，共 40 题：判断 5 题、单选 10 题、填空 10 题、问答 5 题、Bash 上机 10 题。参考答案根据题面与课程资料整理。</p>
+<section aria-labelledby="map"><h2 id="map">考点索引</h2>
+<p><a href="#system">从系统、内核与 Shell 开始学</a> · <a href="#sources">回查课件页码</a> · <a href="#paper">学完去做模拟卷</a></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>复习主题</th>
+<th>本卷题号</th>
+<th>做题时抓住什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#system">系统、内核与 Shell</a></td>
+<td>1–3、6–7、16–20、23、26–28</td>
+<td>分时与实时如何区别？<code>uname</code> 查哪一层？Shell 和内核各负责什么？</td>
+</tr>
+<tr>
+<td><a href="#files">路径、文件与 inode</a></td>
+<td>4、8、10–11；4705–4708</td>
+<td>从目录项找 inode；分清主目录、当前目录和根目录，以及创建、截断、复制的效果。</td>
+</tr>
+<tr>
+<td><a href="#permissions">身份与文件权限</a></td>
+<td>6、12、16–18</td>
+<td>把 <code>rwx</code> 按三位一组换算成八进制，再判断权限作用在文件还是父目录上。</td>
+</tr>
+<tr>
+<td><a href="#vim">Vim 编辑</a></td>
+<td>13、30</td>
+<td>先辨模式，再看按键的位置。小写 <code>i</code> 与大写 <code>I</code> 的落点不同。</td>
+</tr>
+<tr>
+<td><a href="#processes">进程、信号与作业</a></td>
+<td>14–15、21、24–25</td>
+<td>分清终止和暂停，以及 PID 和作业号；判断该查一次快照还是连续观察。</td>
+</tr>
+<tr>
+<td><a href="#expansion">Bash 展开、引用与重定向</a></td>
+<td>9、29；4704–4707、4709–4710</td>
+<td>在命令启动前，Bash 怎样处理 <code>$</code>、星号和输出文件？</td>
+</tr>
+<tr>
+<td><a href="#scripting">Bash 脚本与控制结构</a></td>
+<td>5、22；4708、4711–4713</td>
+<td>先找输入来自位置参数还是标准输入，再定循环边界和输出格式。</td>
+</tr>
+</tbody>
+</table>
+</div><p>想练同类题，可以接着做<a href="#practice">课程原有的 7 道编程练习</a>。复习 GCC、Makefile、线程同步、网络通信等笔记内容时，查<a href="#interfaces">C 编程与系统接口</a>。题目涉及的课件页码和思维导图分支见<a href="#sources">按题回查课件</a>。</p>
+</section>
+<section aria-labelledby="system"><h2 id="system">系统、内核与 Shell</h2>
+<p><strong>关联模拟题</strong>：第 1–3、6–7、16–20、23、26–28 题。</p>
+<h3 id="sub-15">操作系统怎样让多项工作同时推进</h3>
+<p>操作系统负责<strong>管理资源</strong>和<strong>提供使用资源的接口</strong>。它分配 CPU 时间、内存和存储，协调外设与网络，并提供程序可以调用的服务和用户可以操作的界面。课程用三种早期形态解释这些职责怎样发展。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>形态</th>
+<th>解决的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>批处理</td>
+<td>把任务成批交给监控程序，减少人工装载和切换</td>
+</tr>
+<tr>
+<td>多道程序</td>
+<td>多个程序同时驻留，一个等待 I/O 时可以调度另一个</td>
+</tr>
+<tr>
+<td>分时</td>
+<td>轮流分配处理器时间，让多个终端用户得到及时响应</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>并发</strong>表示多项工作在同一时间段内都有进展，单核也能靠切换做到。<strong>并行</strong>表示多项工作在同一时刻运行。多用户描述账户和会话，多任务描述系统推进多项工作的能力，实时描述能否满足规定的时间约束。UNIX 是分时系统的典型，通用 Linux 支持多用户、多任务，满足特定实时要求还要看内核配置、调度和运行环境。Linux 内核采用 GPL-2.0-only，发行版还组合工具、库、服务和可选桌面，各组件有各自的许可证。Linux 可用于服务器、容器、集群、桌面和嵌入式设备，资源需求取决于实际配置。</p>
+<h3 id="sub-16">从终端输入一条命令</h3>
+<p><strong>终端</strong>负责输入和显示。终端模拟器是提供这种交互的程序，<code>tty</code> 可以查看当前终端。<strong>Shell</strong> 是用户态的命令解释器，负责解析、展开和重定向，也可运行内建命令、启动外部程序和执行带变量、分支、循环的脚本。<strong>内核</strong>通过系统调用提供服务，主要管理 CPU 调度、内存和虚拟地址、文件系统、I/O 设备及网络。应用可以经标准库请求这些服务，例如 <code>write</code> 将字节写到指定的文件描述符。</p>
+<p>例如，进程的虚拟地址可经页表映射到物理内存，申请虚拟地址空间时物理页可能尚未分配。网络程序则通过套接字请求内核收发数据，TCP 提供连续的字节流。</p>
+<p>本手册采用 Bash。<code>sh</code> 通常是系统提供的 POSIX Shell 入口，实际实现随系统而变。Bash 的专有语法应由 Bash 解释。<code>$SHELL</code> 通常记录账户配置的登录 Shell，在其中另开一层 Bash 后可能照旧显示原值。虚拟控制台的数量、切换键和图形会话所在位置也随发行版与桌面环境而变。</p>
+<h3 id="sub-17">登录后怎样确认环境</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>想查什么</th>
+<th>用法与判读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>有效身份</td>
+<td><code>whoami</code> 或 <code>id -un</code>。<code>id</code> 同时显示 UID、GID 和补充组</td>
+</tr>
+<tr>
+<td>登录环境</td>
+<td><code>USER</code> 通常记录用户名，<code>LOGNAME</code> 通常记录登录名，<code>HOME</code> 保存主目录路径。环境值可改动</td>
+</tr>
+<tr>
+<td>谁在线</td>
+<td><code>who</code> 列登录会话，<code>w</code> 还显示会话活动。同一用户可能有多个会话</td>
+</tr>
+<tr>
+<td>当前目录与命令来源</td>
+<td><code>pwd</code>、<code>type cd</code>、<code>type -a ls</code>。<code>PATH</code> 以冒号分隔搜索目录</td>
+</tr>
+<tr>
+<td>内核和发行版</td>
+<td><code>uname -a</code> 看内核、主机名、机器架构等。<code>cat /etc/os-release</code> 看发行版身份</td>
+</tr>
+<tr>
+<td>时间、负载与设备</td>
+<td><code>date '+%F %T'</code>、<code>cal</code>、<code>uptime</code>、<code>free -h</code>、<code>lscpu</code>、<code>ip address</code>、<code>ss -tln</code></td>
+</tr>
+<tr>
+<td>查帮助</td>
+<td><code>man ls</code> 查工具，<code>man 2 write</code> 查系统调用，<code>help cd</code> 查 Bash 内建命令。手册分页时用空格向下、<code>b</code> 向上、<code>/</code> 搜索、<code>q</code> 退出</td>
+</tr>
+</tbody>
+</table>
+</div><p>短选项如 <code>id -u</code>，长选项如 <code>id --user</code>，操作对象如 <code>id root</code> 中的 <code>root</code>。提示符常以 <code>$</code> 表示普通用户、以 <code>#</code> 表示 root，提示符 <code>PS1</code> 可自定义。<code>su</code> 切换身份，<code>sudo</code> 按策略授权执行命令或打开会话，认证方式取决于配置。输入口令时通常无回显。<code>exit</code> 退出当前 Shell，<code>logout</code> 用于登录 Shell。软件包工具也取决于发行版，例如 Debian 系可用 <code>apt search vim</code> 查询。</p>
+<p><strong>判读例</strong>：远程终端里看到 <code>#</code>，先用 <code>id -u</code> 核实有效 UID，结果为 <code>0</code> 表示通常所说的 root 身份。排查“系统版本”时先问清要的是内核版本还是发行版版本，再选 <code>uname -r</code> 或查看 <code>/etc/os-release</code>。需要一行时间戳时用一次 <code>date '+%F_%T'</code> 同时取得日期和时分秒，可避免分开取值时跨天拼接。</p>
+</section>
+<section aria-labelledby="files"><h2 id="files">路径、文件与 inode</h2>
+<p><strong>关联模拟题</strong>：第 4、8、10–11 题，编程题 4705–4708 也用到本节的路径和文件类型。</p>
+<h3 id="sub-18">按路径找到对象</h3>
+<p>绝对路径由 <code>/</code> 开始，逐级从根解析。相对路径从该进程的当前工作目录解析，<code>.</code> 是当前目录，<code>..</code> 是父目录。<code>pwd</code> 看当前目录，<code>cd</code> 无参数时使用 <code>HOME</code>，<code>cd -</code> 回到上一工作目录。交互式 Bash 中不带引号的 <code>~</code> 通常展开为主目录。运行 <code>bash /home/lee/lab/check.sh</code> 时，脚本开始时的工作目录继承自调用者，脚本里的 <code>./data.txt</code> 因而在调用者所在位置查找。<code>./check.sh</code> 直接指定路径，单写 <code>check.sh</code> 则按命令查找规则处理，包括搜索 <code>PATH</code>。</p>
+<p>Linux 常用文件系统的名字区分大小写，名字可含数字，也可用点号开头。点名文件通常被默认列表和 Bash 通配略过。名字分量禁止 <code>/</code> 和 NUL，常见上限为 255 字节，可用 <code>getconf NAME_MAX .</code> 查当前文件系统。空格是合法字符，命令中用引号保住参数边界。扩展名多是约定，可用 <code>file</code> 根据文件属性、内容特征等辅助识别。</p>
+<h3 id="sub-19">数据块、目录项和文件类型</h3>
+<p>RAM 中的普通数据断电后会丢失，文件系统通常在持久存储上按块管理数据。空闲空间可用位图记录，文件数据的位置可由索引或区段记录，减少为每个小文件预留的索引空间。查找路径时依次查各级<strong>目录项</strong>，目录项关联<strong>名字和 inode 号</strong>。<strong>inode</strong> 是文件对象的元数据，记录类型、模式位、属主、属组、大小、时间戳、链接数，以及定位数据所需的信息。文件名由目录项记录。用 <code>ls -i</code> 看 inode 号，用 <code>stat</code> 看元数据。inode 号在同一文件系统内判读才有意义。</p>
+<p><code>ls -l</code> 最左一位表示类型。<code>-</code> 是普通文件，<code>d</code> 是目录，<code>l</code> 是符号链接，<code>b</code>、<code>c</code> 分别是块设备和字符设备，<code>p</code> 是命名管道 FIFO，<code>s</code> 是套接字。普通文件可以是文本或二进制。存储设备常以块设备接口呈现，终端常是字符设备，具体语义由驱动实现。<code>ls -ld</code> 查看目录本身的长格式属性，<code>ls -l</code> 跟目录参数时默认列其内容。<code>ls -a</code> 含 <code>.</code> 和 <code>..</code>，<code>ls -A</code> 略过这两项。<code>ls -F</code> 给不同类型追加标记。</p>
+<ul>
+<li><strong>硬链接</strong>：<code>ln</code> 新增一条指向原 inode 的目录项，原名与新名同等，链接数增加。<code>rm</code> 去掉一个名字后，其他硬链接仍可访问。链接数为零且最后一个打开引用关闭后，普通文件占用的空间才可回收。硬链接受同一文件系统限制，一般不能给目录创建硬链接。</li>
+<li><strong>符号链接</strong>：<code>ln -s</code> 创建带自己 inode 的链接，保存目标路径。相对目标以链接所在目录为基准，可跨文件系统、可指向目录。移动目标或去掉目标名可能使链接悬空。</li>
+<li><strong>挂载</strong>：不同文件系统通过挂载点接入同一棵目录树。原挂载点内容暂时被遮住，卸载后可重新看到。可用 <code>lsblk -f</code> 查看设备和文件系统，用 <code>df -h .</code> 看当前目录所在文件系统的容量，用 <code>df -i .</code> 看 inode 使用情况。<code>du -sh .</code> 从可遍历的条目统计占用。已删除但仍打开的文件和稀疏文件都能解释某些空间数字的差异。稀疏文件的逻辑大小可能明显大于实际分配空间。</li>
+</ul>
+<h3 id="sub-20">按操作选择命令</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>任务</th>
+<th>常用命令与行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>查看内容</td>
+<td><code>cat</code> 可连接多个输入，<code>less</code> 分页，<code>head -n 4</code> 取前四行，<code>tail -f</code> 跟踪追加，<code>wc -l</code> 数换行符</td>
+</tr>
+<tr>
+<td>创建条目</td>
+<td><code>touch</code> 可创建缺失的空文件，已有文件则更新时间戳并保留内容。<code>mkdir -p</code> 创建所需目录层级，已有同名目录可继续使用</td>
+</tr>
+<tr>
+<td>复制</td>
+<td><code>cp -i</code> 遇覆盖会询问。GNU <code>cp -bi</code> 在确认覆盖后备份旧目标。<code>cp -r</code> 递归复制，<code>cp -a</code> 还尽量保留属性和链接关系</td>
+</tr>
+<tr>
+<td>改名或移动</td>
+<td><code>mv</code> 的目标可以是新名字或现有目录。同一文件系统内通常是重命名目录项，跨文件系统通常要复制再移除原条目</td>
+</tr>
+<tr>
+<td>删除</td>
+<td><code>rm</code> 移除条目，<code>-i</code> 可逐个确认。<code>rmdir</code> 只删空目录，<code>rmdir -p</code> 逐级尝试删除变空的父目录</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>辨析例</strong>：<code>mkdir -p lab/cache</code> 在 <code>lab/cache</code> 已是目录时保留其内容，在同名普通文件处会失败。遇到明确要求替换的情形，先确认目标是预期路径及文件类型，再按场景处理单一冲突条目，尤其要识别符号链接。另一个常见区别是“确保文件存在”和“确保文件长度为零”，前者可用 <code>touch</code>，后者涉及截断，见重定向一节。</p>
+</section>
+<section aria-labelledby="permissions"><h2 id="permissions">身份与文件权限</h2>
+<p><strong>关联模拟题</strong>：第 6、12、16–18 题。</p>
+<h3 id="sub-21">先判访问者属于哪一类</h3>
+<p>账号记录将登录名映射到 UID、主 GID、主目录和登录 Shell。同一个自然人可以有多个登录名。本地账号记录通常在 <code>/etc/passwd</code>，也可用 <code>getent passwd 用户名</code> 查询系统识别的账号记录。管理员建账号时，可用 <code>useradd</code> 的 <code>-m</code> 创建主目录，用 <code>-s</code> 指定登录 Shell。登录程序通常根据账号记录设置 <code>HOME</code> 等环境变量，Bash 无参数 <code>cd</code> 使用当前的 <code>HOME</code>。<code>USER</code> 和 <code>LOGNAME</code> 都是可修改的字符串。切换身份后，要核实当前权限身份，用 <code>id -un</code> 或 <code>whoami</code>。</p>
+<p>一个进程可以有真实 UID 和有效 UID（EUID）。真实 UID 通常沿用发起者的身份，有效 UID 通常用于权限判断，可因授权切换或运行带 SUID 的二进制程序而改变。<code>id -ru</code> 查真实 UID，<code>id -u</code> 查有效 UID，Bash 也提供 <code>$UID</code> 和 <code>$EUID</code>。<code>id -Gn</code> 列出组名，包括有效组和补充组。<code>ls -ld</code> 看目录自身的属主、属组和权限。</p>
+<p>普通模式位判读时，访问身份匹配属主就取 <code>u</code>，否则若文件属组匹配组身份就取 <code>g</code>，其余取 <code>o</code>。只用匹配的那一组，三组权限不会累加。用 <code>chmod</code> 指定角色时，<code>a</code> 表示 <code>ugo</code>。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>位</th>
+<th>数字</th>
+<th>用在普通文件上</th>
+<th>用在目录上</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>r</code></td>
+<td>4</td>
+<td>读文件内容</td>
+<td>列出目录条目的名字</td>
+</tr>
+<tr>
+<td><code>w</code></td>
+<td>2</td>
+<td>改写文件内容</td>
+<td>增删或改名目录项，通常还需 <code>x</code></td>
+</tr>
+<tr>
+<td><code>x</code></td>
+<td>1</td>
+<td>允许执行，格式、解释器等也须满足条件</td>
+<td>搜索并穿过目录，按名访问条目</td>
+</tr>
+</tbody>
+</table>
+</div><p><code>-rwxr-xr--</code> 的首个 <code>-</code> 是文件类型，后九位依次按属主、属组、其他分段，各段求和得 <code>754</code>。例如 <code>-rw-r-----</code> 是 <code>640</code>，属主有读写，同组可读。<code>chmod u+x script.sh</code> 在现有模式上给属主加执行位。多个符号子句之间用逗号连接，例如 <code>chmod g-w,o-r file</code>。<code>chmod 640 notes.txt</code> 整体设置普通权限位。GNU <code>chmod</code> 的 <code>X</code> 可给目录或本来已有执行位的文件加执行或搜索权限，适合区分目录和普通文档。<code>umask</code> 屏蔽新建时请求的权限位，例如常见的 <code>022</code> 让请求 <code>666</code> 的文件得到 <code>644</code>，请求 <code>777</code> 的目录得到 <code>755</code>，默认 ACL 等也可能参与决定。</p>
+<p><strong>判权限例</strong>：<code>jobs/work/log.txt</code> 对同组可写，但 <code>work</code> 对同组只有 <code>rw-</code>。即使能看到 <code>work</code> 内的名字，仍因缺少 <code>x</code> 而无法按该路径打开 <code>log.txt</code>。反过来，若上级目录都可搜索，父目录具有 <code>w</code> 与 <code>x</code>，即使 <code>log.txt</code> 自己只读，系统也可能允许删除其目录项。还须检查 sticky 位等额外限制。跨目录重命名通常要在来源和目标两个父目录都能修改条目。</p>
+<h3 id="sub-22">归属与特殊位</h3>
+<p><code>chmod</code> 通常由属主或具备相应特权的进程执行。改变属主通常需要管理权限，<code>chown</code> 能改属主和属组。文件属主通常可用 <code>chgrp</code> 将文件改到自己所属的组。归档复制时，<code>cp -a</code> 尽量保留原属主、属组、权限和时间等属性，能否完整保留由权限和目标文件系统决定。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>特殊位</th>
+<th>八进制高位</th>
+<th>典型用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SUID</td>
+<td>4</td>
+<td>支持此行为的可执行二进制启动时使用文件属主作为有效 UID，例如部分系统的 <code>passwd</code></td>
+</tr>
+<tr>
+<td>SGID</td>
+<td>2</td>
+<td>支持此行为的可执行二进制可使用文件属组作为有效 GID。在协作目录上，新建条目继承父目录的属组</td>
+</tr>
+<tr>
+<td>Sticky</td>
+<td>1</td>
+<td>对共享目录中的删除或改名做额外限制，通常只允许条目属主、目录属主或有特权者操作</td>
+</tr>
+</tbody>
+</table>
+</div><p>例如 <code>/tmp</code> 常见为 <code>drwxrwxrwt</code>（<code>1777</code>），其中 <code>t</code> 显示 sticky 与该处的执行位同时存在。<code>s</code> 表示相应的 SUID 或 SGID 位和执行位同时存在，执行位缺失时显示大写 <code>S</code> 或 <code>T</code>。诊断时可以用 <code>ls -ld /tmp</code> 观察。Linux 上解释器脚本的 SUID 和 SGID 位通常会被忽略。</p>
+</section>
+<section aria-labelledby="vim"><h2 id="vim">Vim 编辑</h2>
+<p><strong>关联模拟题</strong>：第 13、30 题。</p>
+<h3 id="sub-23">从普通模式开始</h3>
+<p><code>vim notes.txt</code> 打开或准备新建文本文件。下面四种模式覆盖大部分日常编辑。同一个键在不同模式下会做不同的事，<code>Esc</code> 可从插入、可视或命令行模式返回普通模式。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>模式</th>
+<th>如何进入</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>普通（Normal）</td>
+<td>通常是启动后的模式</td>
+<td>移动、删除、复制、撤销</td>
+</tr>
+<tr>
+<td>插入（Insert）</td>
+<td>普通模式按 <code>i</code>、<code>a</code>、<code>o</code> 等</td>
+<td>输入和修改文本</td>
+</tr>
+<tr>
+<td>可视（Visual）</td>
+<td><code>v</code> 字符、<code>V</code> 整行、<code>Ctrl+V</code> 矩形块</td>
+<td>先看清选区，再复制、删除或缩进</td>
+</tr>
+<tr>
+<td>命令行（Command-line）</td>
+<td>普通模式按 <code>:</code>、<code>/</code> 或 <code>?</code></td>
+<td>保存退出、输入替换或搜索命令，按 <code>Enter</code> 执行</td>
+</tr>
+</tbody>
+</table>
+</div><p><img alt="Vim 从普通模式进入其他模式和返回的按键" src="data:image/png;base64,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" loading="lazy"></p>
+<p><code>i</code> 在光标字符前插入，<code>a</code> 在其后插入。<code>I</code> 到当前行首个非空白字符前，<code>A</code> 到行尾。<code>o</code> 在下方、<code>O</code> 在上方另开一行。第一次练习可在新建的练习文件中按 <code>i</code> 输入几行，<code>Esc</code> 后用 <code>:w</code> 保存、<code>:q</code> 退出。<code>:wq</code> 保存并退出，<code>:x</code> 或普通模式下按 <code>ZZ</code> 会在有修改时才写入。<code>:q</code> 遇未保存改动通常会拒绝，确认要舍弃时才用 <code>:q!</code>。</p>
+<h3 id="sub-24">用移动决定编辑范围</h3>
+<ul>
+<li><code>h j k l</code> 向左、下、上、右，<code>0</code> 到行首，<code>^</code> 到首个非空白字符，<code>$</code> 到行尾。<code>w</code> 到下一词头，<code>b</code> 到前一词头，<code>e</code> 到词尾。<code>gg</code>、<code>G</code> 到首行和末行，<code>12G</code> 到第 12 行，<code>%</code> 可在匹配括号间跳转。</li>
+<li>编辑常由“次数 + 操作 + 范围”组合。<code>d</code> 删除，<code>c</code> 修改并进入插入模式，<code>y</code> 复制。<code>d$</code> 删到行尾，<code>ciw</code> 修改光标所在词，<code>3dd</code> 从当前行开始删三行，<code>yy</code> 复制当前行。<code>p</code> 粘在后面，<code>P</code> 粘在前面，整行内容对应下方或上方。</li>
+<li><code>u</code> 撤销，<code>Ctrl+R</code> 重做，<code>.</code> 重复最近一次修改。<code>V</code> 选中若干行后可按 <code>&gt;</code> 缩进，普通模式下 <code>&gt;&gt;</code> 缩进当前行。误按 <code>Ctrl+Z</code> 暂停了 Vim 时，可回 Shell 用 <code>fg</code> 恢复。</li>
+</ul>
+<p><strong>操作例</strong>：在一份练习稿的第 7 到 20 行，把完整的 <code>draft</code> 改为 <code>final</code>，逐处确认可执行 <code>:7,20s/\&lt;draft\&gt;/final/gc</code>。行范围控制处理哪些行，<code>g</code> 控制每行是否处理所有匹配，<code>c</code> 负责逐个确认。平常用 <code>/draft</code> 或 <code>?draft</code> 搜索，<code>n</code> 沿原搜索方向继续，<code>N</code> 反向，<code>:noh</code> 清掉当前高亮。</p>
+<h3 id="sub-25">遇到多文件、只读或乱码</h3>
+<p>缓冲区保存内存中的编辑内容，窗口负责显示它。<code>:ls</code> 列出缓冲区，<code>:bn</code>、<code>:bp</code> 切换。<code>vimdiff old.txt new.txt</code> 可并排校对，<code>]c</code>、<code>[c</code> 跳到下一处、上一处差异。</p>
+<p>打开后出现 <code>[New]</code>，先检查路径和大小写。看到只读标记时，可用 <code>:w</code> 加一个确认未用的可写路径来保留修改。遇到乱码可用 <code>:set fileencoding?</code> 查编码。自学可用 <code>vimtutor</code>，编辑中可以查 <code>:help visual-mode</code> 或 <code>:help :substitute</code>。</p>
+</section>
+<section aria-labelledby="processes"><h2 id="processes">进程、信号与作业</h2>
+<p><strong>关联模拟题</strong>：第 5、14–15、21、24–25 题。</p>
+<h3 id="sub-26">程序运行后，系统怎样描述它</h3>
+<p>程序是代码和数据，进程是一份正在执行的实例，持有虚拟地址空间、打开的文件等资源。线程是进程内的执行流，Linux 调度线程。同进程线程共享堆和全局数据，各有栈和寄存器上下文。不同进程通常有各自的虚拟地址空间。</p>
+<p>用 PID 找进程、用 PPID 找父进程。父进程可用 <code>wait</code> 或程序接口 <code>waitpid()</code> 回收子进程退出状态。进程已退出但尚未回收时显示为僵尸，失去父进程且仍在运行的是孤儿，可被相应的子收割器或 PID 1 接管。PID 会复用，发送信号前应核对对象。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>工具或字段</th>
+<th>看什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ps -ef</code>、<code>ps aux</code></td>
+<td>静态快照。前者便于看 PID、PPID，后者便于看用户、终端、状态和资源用量</td>
+</tr>
+<tr>
+<td><code>pstree -p</code></td>
+<td>按父子关系显示层级及 PID</td>
+</tr>
+<tr>
+<td><code>top</code></td>
+<td>动态刷新负载和进程，<code>P</code> 按 CPU、<code>M</code> 按内存，可按 <code>q</code> 退出</td>
+</tr>
+<tr>
+<td><code>vmstat 2 5</code></td>
+<td>查看 5 次资源快照，后续采样每隔 2 秒。<code>si</code>、<code>so</code> 是换入、换出，<code>wa</code> 是等待 I/O 完成时的 CPU 空闲时间占比</td>
+</tr>
+<tr>
+<td><code>STAT</code></td>
+<td><code>R</code> 运行或就绪，<code>S</code> 可中断睡眠，<code>D</code> 不可中断睡眠，<code>T</code> 停止，<code>Z</code> 僵尸。后续字符可附加属性</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="sub-27">前后台和信号</h3>
+<p>典型交互式终端将键盘信号发给前台进程组。<code>Ctrl+C</code> 通常发送 <code>SIGINT</code>，默认终止。<code>Ctrl+Z</code> 通常发送 <code>SIGTSTP</code>，默认暂停。<code>Ctrl+D</code> 在空输入时可以产生 EOF，<code>Ctrl+S</code> 在启用终端软件流控时可暂停显示，<code>Ctrl+Q</code> 恢复显示。命令末尾加 <code>&amp;</code> 可直接后台启动，在当前 Bash 用 <code>jobs -l</code> 查作业及 PID，以 <code>%1</code> 这样的作业号交给 <code>fg</code>、<code>bg</code> 或 Bash 内建的 <code>kill</code>。后台作业仍可能向终端写输出，访问终端输入时通常会因 <code>SIGTTIN</code> 而暂停。</p>
+<p><code>kill PID</code> 默认发送 <code>SIGTERM</code>，让程序有机会处理和清理。<code>SIGSTOP</code> 强制暂停，<code>SIGCONT</code> 恢复，<code>SIGKILL</code> 强制终止。<code>SIGKILL</code> 和 <code>SIGSTOP</code> 无法捕获、忽略或屏蔽。优先用名字指定信号，用 <code>kill -l</code> 查当前系统的编号。<code>SIGHUP</code> 与终端断开有关，默认可终止进程，一些守护进程约定用它重读配置。</p>
+<p><strong>操作例</strong>：在一个新打开的交互 Bash 中执行 <code>sleep 60</code>，按 <code>Ctrl+Z</code> 后用 <code>jobs -l</code> 确认它已停止。若显示作业号为 <code>[1]</code>，用 <code>bg %1</code> 继续在后台运行，再用 <code>fg %1</code> 接回前台，按 <code>Ctrl+C</code> 中止。<code>%1</code> 是这层 Shell 的作业号，<code>ps</code> 中的 PID 由系统分配。</p>
+<h3 id="sub-28">服务、优先级与会话</h3>
+<ul>
+<li>守护进程通常长期提供服务且无控制终端，常见名字以 <code>d</code> 结尾。TTY 一栏显示 <code>?</code> 仅表明无控制终端。在采用 systemd 的系统中，<code>systemctl status</code> 看服务状态，<code>is-active</code> 查看当前是否活跃，<code>is-enabled</code> 查看启用状态。<code>start</code> 与 <code>enable</code> 分别负责当前启动和登记自启动，<code>enable --now</code> 可同时完成两项。<code>.service</code>、<code>.socket</code>、<code>.timer</code>、<code>.target</code> 是不同单元类型。</li>
+<li><code>nice</code> 给新命令调整谦让度，<code>renice</code> 调整已有任务。常见范围 <code>-20</code> 到 <code>19</code>，普通调度下数值越小权重越大。普通用户通常能调高自己的 nice 值，调回较低值要有相应授权或资源限制许可。<code>PRI</code> 的显示口径取决于工具，实时调度类另有优先级规则。</li>
+<li><code>nohup</code> 让命令忽略 <code>SIGHUP</code>，与 <code>&amp;</code> 搭配可后台运行，必要时显式指定输入和日志去向。它无法约束会话管理器的其他清理措施。<code>tmux</code> 则让会话留在服务器上，默认用 <code>Ctrl+B</code> 后按 <code>d</code> 分离，可用 <code>tmux ls</code> 查找再接回。<code>at</code> 用于一次性调度，<code>crontab -l</code> 可查周期任务，时间字段是分、时、日、月、星期。定时任务的用户、路径和环境可能与交互会话不同。</li>
+</ul>
+</section>
+<section aria-labelledby="expansion"><h2 id="expansion">Bash 展开、引用与重定向</h2>
+<p><strong>关联模拟题</strong>：第 9、29 题，编程题 4704–4707、4709–4710。</p>
+<h3 id="sub-29">先分清 Bash 和命令各自处理什么</h3>
+<p>Bash 先按语法识别词和重定向，再对相应的词做展开。对普通命令的参数，可记成大括号展开在前，波浪号、参数、算术与命令替换居中，随后是词分割、路径名展开和引号移除。引号在解析时已决定哪些字符和展开受到保护。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>写法</th>
+<th>作用</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{...}</code> 作为展开</td>
+<td>生成候选文本，文件可尚未存在</td>
+<td><code>printf '%s\n' test{01..03}.txt</code></td>
+</tr>
+<tr>
+<td><code>~</code></td>
+<td>展开主目录等位置</td>
+<td><code>~/lab</code>、<code>~+</code>（当前工作目录）</td>
+</tr>
+<tr>
+<td><code>$name</code>、<code>${name}</code></td>
+<td>取参数值，大括号界定名称</td>
+<td><code>"${name}_v2"</code></td>
+</tr>
+<tr>
+<td><code>$(...)</code></td>
+<td>运行命令、取标准输出，去掉末尾的换行</td>
+<td><code>stamp=$(date +%F)</code></td>
+</tr>
+<tr>
+<td><code>$((...))</code></td>
+<td>对整数表达式求值</td>
+<td><code>printf '%s\n' "$((2 ** 8))"</code></td>
+</tr>
+<tr>
+<td><code>*</code>、<code>?</code>、<code>[...]</code></td>
+<td>匹配已有路径</td>
+<td><code>./lab/[[:digit:]]?.txt</code></td>
+</tr>
+</tbody>
+</table>
+</div><p>单引号保留内部字符的字面含义，双引号允许参数、命令和算术展开，同时保护展开结果中的空格和通配字符。反斜线可保护一个字符，例如双引号内的 <code>\$</code> 保留字面 <code>$</code>。需要固定格式时用 <code>printf '%s\n' "$value"</code>，变量放在数据参数位置。<code>printf '%s\n' 'Credit: $8'</code> 输出字面 <code>$8</code>，双引号包住 <code>Credit: $8</code> 会尝试展开第八个位置参数。反引号是命令替换的旧式写法，<code>$()</code> 更便于嵌套。</p>
+<p><code>${name#pattern}</code> 和 <code>${name##pattern}</code> 从开头裁去最短、最长匹配，<code>%</code> 和 <code>%%</code> 对应末尾。例如 <code>name=report.final.txt</code> 时，<code>"${name%.*}"</code> 得到 <code>report.final</code>，<code>"${name%%.*}"</code> 得到 <code>report</code>。<code>${name:-default}</code> 在变量未设置或为空时取默认值，<code>${name-default}</code> 只在未设置时取默认值。Bash 的 <code>${!ref}</code> 可从已知变量名间接取值，例如 <code>ref=HOME</code> 后读取 <code>"${!ref}"</code>。</p>
+<h3 id="sub-30">路径通配、程序模式与正则</h3>
+<p>路径名展开中，<code>*</code> 匹配零个或多个字符，<code>?</code> 匹配单个字符，<code>[abc]</code>、<code>[!abc]</code> 选择或排除一个字符，<code>[[:digit:]]</code> 匹配一个数字类字符。模式中的 <code>/</code> 要明确写出，Bash 默认要求显式匹配每段开头的点号。加引号可保留通配符的字面含义。无匹配时 Bash 默认保留原模式，<code>nullglob</code> 让它消失，<code>failglob</code> 则报告展开失败。<code>ls -a</code> 影响 <code>ls</code> 列目录内容的方式，通配匹配范围由 Bash 决定。</p>
+<p><strong>选文件例</strong>：下例只显示当前目录匹配的非隐藏普通图片文件路径，并略过符号链接。每个匹配路径本来就是独立的词，循环中引用 <code>"$path"</code> 可以保住含空格的路径。先打开 <code>nullglob</code> 剔除无匹配时的原样模式。<code>ls -d</code> 可以只列匹配项本身，仍需另做类型筛选。</p>
+<pre><code class="language-bash">(
+    shopt -s nullglob
+    for path in ./*.png; do
+        if [[ -f "$path" &amp;&amp; ! -L "$path" ]]; then
+            printf '%s\n' "$path"
+        fi
+    done
+)
+</code></pre>
+<p><code>find . -name '*.png'</code> 的引号让 <code>find</code> 接收原模式，它会递归查找，且自身的 <code>-name</code> 可匹配点号开头的名字。<code>grep -E '^item[[:digit:]]+$' list.txt</code> 将正则交给 <code>grep</code>，只匹配整行由 <code>item</code> 加至少一个数字构成的记录。正则中 <code>.</code> 匹配一个字符，<code>*</code> 表示重复前一项零次或多次，<code>+</code> 在扩展正则中表示至少一次。查询固定域名片段时，可用 <code>grep -F</code> 做字面匹配，或在正则中把句点写成 <code>\.</code>。<code>grep -c</code> 统计命中<strong>行</strong>数，若要求统计邮箱则还要看每行邮箱数和域名边界的约定。无命中时 <code>grep -c</code> 可输出 <code>0</code>，同时退出状态为 <code>1</code>，读文件出错通常为 <code>2</code>。</p>
+<h3 id="sub-31">文件描述符、管道与顺序</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>写法</th>
+<th>数据走向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt; input</code></td>
+<td>标准输入（0）来自文件</td>
+</tr>
+<tr>
+<td><code>&gt; output</code></td>
+<td>标准输出（1）写入文件。默认创建或截断，Shell 先打开目标</td>
+</tr>
+<tr>
+<td><code>&gt;&gt; output</code></td>
+<td>标准输出追加到文件末尾，不存在则创建</td>
+</tr>
+<tr>
+<td><code>2&gt; errors</code></td>
+<td>标准错误（2）单独写入文件</td>
+</tr>
+<tr>
+<td><code>2&gt;&amp;1</code></td>
+<td>把当下的标准输出目的地复制给标准错误</td>
+</tr>
+</tbody>
+</table>
+</div><p>普通管道 <code>|</code> 把左侧标准输出接到右侧标准输入，左侧的标准错误仍走其原去向。<code>cmd &gt; log 2&gt;&amp;1</code> 先改标准输出再复制给标准错误，两路都进 <code>log</code>。<code>cmd 2&gt;&amp;1 &gt; log</code> 先复制原目的地给标准错误，再改标准输出，标准错误仍去原先的目的地。不要把待处理的输入路径同时用作 <code>&gt;</code> 目标，Shell 可能在程序读数据前就已将它截断。<code>:</code> 是无操作内建命令，<code>: &gt; scratch.txt</code> 会通过重定向创建或清空指定文件，只适用于明确允许截断的练习目标。追加按写入顺序保留原数据，<code>cat</code> 拼接输入时也不会替没有换行的文件补上换行。</p>
+<p><strong>判分例</strong>：在有 <code>check.sh</code>、<code>sample.in</code> 和 <code>sample.expected</code> 的练习目录中，可将程序输出接给 <code>diff</code>。进程的输出需留存时，<code>tee</code> 可写一份文件并继续向下传递。</p>
+<pre><code class="language-bash">(
+    set -o pipefail
+    bash check.sh &lt; sample.in | diff -u sample.expected -
+)
+</code></pre>
+<p><code>diff</code> 的 <code>-</code> 表示读取标准输入，状态 <code>0</code> 表示相同、<code>1</code> 表示有差异、大于 <code>1</code> 表示出错。Bash 默认取管道最后一段的状态，<code>pipefail</code> 改为取最右侧非零状态，全段成功才为 <code>0</code>。若还需知道具体哪一段失败，应紧接着查看 Bash 的 <code>PIPESTATUS</code> 数组。</p>
+</section>
+<section aria-labelledby="scripting"><h2 id="scripting">Bash 脚本与控制结构</h2>
+<p><strong>关联模拟题</strong>：第 5、22 题，编程题 4707–4708、4711–4713。</p>
+<h3 id="sub-32">选择运行方式和传参方式</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>调用方式</th>
+<th>解释环境和条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bash script.sh args</code></td>
+<td>新 Bash 读取脚本，脚本需要可读。可传位置参数</td>
+</tr>
+<tr>
+<td><code>bash &lt; script.sh</code></td>
+<td>新 Bash 从标准输入读命令，标准输入此时也承担脚本来源</td>
+</tr>
+<tr>
+<td><code>./script.sh args</code></td>
+<td>通常把 <code>#!/bin/bash</code> 放在第一行，解释器须存在，脚本可读且可执行。用 <code>chmod u+x script.sh</code> 给属主加执行权限</td>
+</tr>
+<tr>
+<td><code>source ./script.sh</code> 或 <code>. ./script.sh</code></td>
+<td>在当前 Shell 读入可读脚本，可修改调用者的目录、变量或函数。用于信任且希望载入的脚本</td>
+</tr>
+</tbody>
+</table>
+</div><p><code>sh script.sh</code> 由所选的 <code>sh</code> 解释，脚本含 Bash 专用语法时选择 Bash。变量赋值写成 <code>name='two words'</code>，等号两边不留空格。<code>export name</code> 会把变量加入随后启动程序的环境，<code>env</code> 可查看导出的环境变量。函数内可用 <code>local</code> 定义局部变量。<code>unset name</code> 和 <code>read name</code> 都接受变量名本身。</p>
+<p><code>$0</code> 表示调用名，<code>$1</code>、<code>$2</code> 是位置参数，第 10 个写成 <code>${10}</code>。<code>$#</code> 是位置参数个数，<code>$$</code> 是 Bash 的调用进程 PID，在其子 Shell 环境里保留该值，如要查实际执行的 Bash 进程可看 <code>$BASHPID</code>。<code>"$@"</code> 把各参数逐一传递，保留空参数和内部空格。<code>"$*"</code> 按 <code>IFS</code> 的首字符拼成一个词，默认用空格。<code>$?</code> 是上一条命令或管道的状态，需立即读取。<code>shift</code> 向前移动位置参数，例如 <code>shift</code> 后旧 <code>$2</code> 成为新 <code>$1</code>。</p>
+<h3 id="sub-33">条件、状态和 Shell 环境</h3>
+<p><code>if</code> 测试命令的退出状态，<code>0</code> 进入成功分支，非零可由 <code>elif</code> 或 <code>else</code> 处理。<code>test</code> 和 <code>[ ... ]</code> 是两种测试写法，<code>[</code> 的条件各部分要分成独立参数，最后的 <code>]</code> 也是参数。用 <code>then</code> 开始分支，以 <code>fi</code> 收尾，同行时在 <code>then</code> 前用 <code>;</code> 结束测试命令。可直接用 <code>if cd "$dir"; then ...</code> 的结构判断实际操作是否成功。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>用法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>字符串</td>
+<td><code>[ -n "$name" ]</code> 非空，<code>[ -z "$name" ]</code> 为空，<code>[ "$name" = sample ]</code> 精确相等</td>
+</tr>
+<tr>
+<td>整数</td>
+<td><code>[ "$n" -lt 10 ]</code>。另有 <code>-eq</code>、<code>-ne</code>、<code>-le</code>、<code>-gt</code>、<code>-ge</code></td>
+</tr>
+<tr>
+<td>文件</td>
+<td><code>-e</code> 存在，<code>-f</code> 普通文件，<code>-d</code> 目录，<code>-L</code> 符号链接，<code>-s</code> 大小非零，<code>-r</code>、<code>-w</code>、<code>-x</code> 测访问权限。多数文件测试会跟随符号链接</td>
+</tr>
+<tr>
+<td>Bash 条件语法</td>
+<td><code>[[ $name == *.txt ]]</code> 的右侧是模式，写成 <code>"*.txt"</code> 后按字面串比较。可用 <code>=~</code> 匹配正则。<code>[[ ]]</code> 内的变量展开不发生词分割和路径名展开</td>
+</tr>
+<tr>
+<td>Bash 算术命令</td>
+<td><code>(( n &lt; 10 ))</code> 的表达式值为非零时退出状态为 <code>0</code>，为零时退出状态为 <code>1</code></td>
+</tr>
+</tbody>
+</table>
+</div><p><code>cmd1 &amp;&amp; cmd2</code> 要求前者成功才执行后者，<code>cmd1 || cmd2</code> 在前者失败时执行后者，分号分隔的命令则按顺序执行。复合判断优先写成 <code>[ -f "$p" ] &amp;&amp; [ ! -s "$p" ]</code> 或 <code>[[ -f "$p" &amp;&amp; ! -s "$p" ]]</code>。脚本可以用 <code>exit N</code> 向调用者报告状态，诊断信息可通过 <code>printf ... &gt;&amp;2</code> 写到标准错误。</p>
+<p><strong>环境辨析</strong>：<code>{ 命令组; }</code> 在单独执行时留在当前 Shell，<code>( 命令组 )</code> 进入子 Shell，<code>$(命令)</code> 则把命令输出当作值。大括号命令组需要和相邻的词分开，闭合括号前一条命令要用分号或换行结束。Shell 的内建 <code>cd</code> 和 <code>read</code> 能改变本 Shell 的状态。Bash 管道各段通常在子 Shell 中运行，例如 <code>cat input.txt | while read ...</code> 可能让循环的计数留在子 Shell。给循环整体使用 <code>&lt; input.txt</code>，便可在同一 Shell 中继续使用计数。</p>
+<h3 id="sub-34">循环、算术和输入边界</h3>
+<ul>
+<li><code>for name in 列表</code> 逐项处理，遍历调用参数可写 <code>for name in "$@"</code>。字面量区间如 <code>{1..3}</code> 会先展开，按运行时参数确定步长和终点时可用 Bash 的 <code>for (( ... ))</code>。</li>
+<li><code>while</code> 在条件成功时继续，<code>until</code> 在条件成功时停止。<code>do</code> 与条件同行时前面加 <code>;</code>，也可另起一行，用 <code>done</code> 结束。<code>break</code> 结束循环，<code>continue</code> 进入下一轮。多类输入可用 <code>case</code> 按 Shell 模式分支，分支通常用 <code>;;</code> 收尾，整个结构以 <code>esac</code> 结束。</li>
+<li><code>IFS= read -r line</code> 读取一行到变量，保留首尾空白和反斜线。若最后一行缺换行且也要读取，可写 <code>while IFS= read -r line || [[ -n $line ]]; do ...</code>。课件的极值例用 <code>0</code> 结束，有的题约定 <code>-1</code>。先检查终止标志，再用首条有效数据初始化极值，随后更新计数和极值。若第一条就是终止标志，应按题意处理空数据。EOF 也能让 <code>read</code> 结束。</li>
+<li><code>$((...))</code> 产生整数值，<code>((...))</code> 可更新变量或当条件。算术支持 <code>+ - * / %</code> 和 <code>**</code>，除法为整数除法，须避免除零和溢出。Bash 使用固定宽度整数，前导 <code>0</code> 可触发八进制解释，处理外来数据前应校验格式并明确进制。<code>expr</code> 是外部求值工具，乘号等 Shell 特殊字符传给它时要保护，例如 <code>expr 6 \* 7</code>。</li>
+</ul>
+<p><strong>边界例</strong>：下段遍历闭开区间 <code>[2, 8)</code> 中步长为 2 的数，输出 <code>2</code>、<code>4</code>、<code>6</code>。终点比较设置为 <code>value &lt; end</code>。若边界来自参数，应先校验参数个数、整数格式和步长，再进入算术循环。处理盒子体积一类乘积时也先确认输入范围和乘积能否用固定宽度整数表示。</p>
+<pre><code class="language-bash">start=2
+end=8
+step=2
+for ((value = start; value &lt; end; value += step)); do
+    printf '%s\n' "$value"
+done
+</code></pre>
+<h3 id="sub-35">先筛选文件，再执行操作</h3>
+<p>用 <code>find</code> 时先决定搜索深度、类型和名字范围。GNU <code>find . -maxdepth 1 -type f -name '*.c' -print</code> 只查看当前层普通文件，<code>-name</code> 也接受点号开头的名字。复制需求进一步决定目标路径、已有目标的处理方式及是否纳入隐藏文件。用 Bash 逐一处理时引用源、目标变量，或用 <code>find -exec</code> 让路径直接作为参数传递，能够保住空格。<code>-exec</code> 的 <code>{}</code> 代表路径，结尾 <code>\;</code> 表示逐个执行，<code>+</code> 可以批量传参。<code>-size</code> 默认以向上取整的 512 字节单位判断，精确按字节可用 <code>c</code> 后缀。</p>
+</section>
+<section aria-labelledby="interfaces"><h2 id="interfaces">C 编程与系统接口</h2>
+<p>第 26 题问操作系统如何管理资源、为用户与程序提供接口。第 27 题可从内核管理 CPU、内存、文件系统、设备和网络这五项作答。第 28 题写 Shell 解释命令，也可用脚本组合命令、处理参数和输入输出。4711、4713 用 Bash 位置参数，4712 从标准输入读数据。类比到 C，前两题的输入来源是 <code>argc</code>、<code>argv</code>，后一题可用 <code>fgets()</code> 逐行读 <code>stdin</code>。提交时使用题目指定的 Bash。</p>
+<h3 id="sub-43">GCC、GDB 与 Makefile</h3>
+<p>把下面的代码保存为 <code>hello.c</code>，在同一目录运行构建命令。</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    puts("Hello World!");
+    return 0;
+}
+</code></pre>
+<pre><code class="language-bash">gcc -std=c11 -Wall -Wextra -g hello.c -o hello
+./hello
+</code></pre>
+<p>分四步看产物。预处理展开头文件、宏等，编译把预处理后的 C 代码翻译成汇编，汇编生成目标文件，链接解析符号引用并生成可执行文件。<code>-o</code> 指定输出名，<code>-g</code> 生成调试信息，<code>-Wall</code> 启用一组常见警告，<code>-Wextra</code> 再启用一批。以下命令把产物逐个保留下来。</p>
+<pre><code class="language-bash">gcc -E hello.c -o hello.i
+gcc -S -g hello.i -o hello.s
+gcc -c hello.s -o hello.o
+gcc hello.o -o hello
+</code></pre>
+<p>运行 <code>gdb ./hello</code>，在 GDB 内依次试 <code>list</code> 查看源码、<code>break main</code> 设断点、<code>run</code> 启动、<code>next</code> 单步越过函数调用、<code>continue</code> 运行到下一断点或退出。<code>step</code> 可进入有调试信息的被调函数，<code>print 表达式</code> 查看值（如暂停时执行 <code>print sizeof(int)</code>），<code>backtrace</code> 查看调用栈，<code>quit</code> 退出。要按课程的输入输出方式自测，可用 <code>./hello &gt; out.txt &amp;&amp; diff expected.txt out.txt</code>，其中 <code>expected.txt</code> 应只有 <code>Hello World!</code> 加换行。</p>
+<p>把下面的规则保存为 <code>Makefile</code>。三个命令行各以一个实际的 TAB 开头，手输时按 Tab 键。</p>
+<pre><code class="language-makefile">CC = gcc
+CFLAGS = -std=c11 -Wall -Wextra -g
+
+hello: hello.o
+	$(CC) $(LDFLAGS) -o $@ $^ $(LDLIBS)
+
+hello.o: hello.c
+	$(CC) $(CPPFLAGS) $(CFLAGS) -c $&lt; -o $@
+
+.PHONY: clean
+clean:
+	rm -f -- hello hello.o
+</code></pre>
+<p><code>make</code> 构建默认目标 <code>hello</code>。<code>$@</code> 是目标，<code>$&lt;</code> 是第一个依赖，<code>$^</code> 是全部普通依赖。目标缺失或依赖比它更新时才重建。工程加入自有头文件后，例如 <code>hello.c</code> 引入 <code>hello.h</code>，应写 <code>hello.o: hello.c hello.h</code>，改头文件也会触发重编译。多源文件工程可把其他 <code>.o</code> 加到 <code>hello</code> 的依赖。<code>make clean</code> 由示例中的伪目标定义。</p>
+<h3 id="sub-44">进程、线程与同步</h3>
+<ul>
+<li><code>fork()</code> 在子进程返回 <code>0</code>，在父进程返回子进程 PID，失败返回 <code>-1</code>。<code>exec</code> 系列替换当前进程映像，保留 PID。父进程用 <code>waitpid()</code> 回收已结束的子进程并取退出状态。第 15 题考守护进程的典型特征，即长期在后台提供服务、无控制终端，名称常以 <code>d</code> 结尾。</li>
+<li>进程通常各有虚拟地址空间。同一进程的线程共享堆和全局变量，各有栈与执行上下文。用 <code>pthread_create(&amp;tid, NULL, worker, arg)</code> 启动线程，用 <code>pthread_join(tid, NULL)</code> 等待可连接线程。<code>worker</code> 的类型为 <code>void *(*)(void *)</code>。用 <code>gcc -pthread</code> 编译和链接，常用 pthread 接口失败时直接返回错误码。线程池让多个常驻工作线程从队列取任务，减少反复创建线程的开销。</li>
+<li>例如多个线程都执行 <code>++count</code> 时，访问这个共享计数器的线程要用同一把已初始化的互斥锁保护读写。条件变量用来等待状态变化，在持锁时用 <code>while</code> 重查条件，<code>pthread_cond_wait()</code> 等待时释放锁、返回前重新持锁。计数信号量常用来控制有限资源，例如把初始值设为 3 来限制同时占用池中资源的数量。</li>
+</ul>
+<h3 id="sub-45">进程间通信（IPC）</h3>
+<ul>
+<li>匿名管道用 <code>pipe()</code> 取得读、写两个描述符，常由 <code>fork()</code> 继承。它是单向字节流，缓冲空间有限。各进程应关闭自己用不到的一端，全部写端关闭且数据读完后，读端才收到 EOF。可用 <code>printf 'one\ntwo\n' | wc -l</code> 观察 Shell 把生产者的标准输出接给消费者，结果为 <code>2</code>。有名管道（FIFO）允许进程按路径打开。</li>
+<li>消息队列保留消息边界。System V 消息有类型 <code>mtype</code>，POSIX 队列用消息优先级。队列满时发送可能阻塞，队列空时接收可能阻塞。内核队列可在创建者退出后继续存在，系统重启后消失。</li>
+<li>共享内存允许多个进程映射同一片区域，适合交换较多数据。共享可变数据需要同步，例如用进程间信号量约定何时能读写。</li>
+</ul>
+<h3 id="sub-46">内存</h3>
+<p>进程使用虚拟地址，通过页表等机制映射到物理页，分配了虚拟地址范围的页未必已经驻留。用户空间 3 GiB、内核空间 1 GiB 是某些 32 位 x86 配置的划分。<code>malloc()</code> 分配未初始化的内存，先检查是否返回 <code>NULL</code>，用完 <code>free()</code>。释放块后，分配器可以保留它供后续复用，因此进程的驻留内存未必立刻下降。</p>
+<p>页面的活跃度反映近期访问情况，脏页有尚未写回的改动。干净的文件缓存页可直接回收，脏的文件缓存页通常先写回。glibc 的 <code>mtrace()</code> 可跟踪分配和释放。程序需包含 <code>&lt;mcheck.h&gt;</code>、调用 <code>mtrace()</code> 并设置可写的 <code>MALLOC_TRACE</code> 路径。现代 glibc 还需预加载 <code>libc_malloc_debug</code> 调试库，日志用 <code>mtrace(1)</code> 查看。</p>
+<h3 id="sub-47">网络与套接字</h3>
+<p><code>ip addr</code> 看网卡地址，<code>ip link</code> 看接口状态，<code>ss -ltn</code> 看 TCP 监听端口，<code>ping -c 4 127.0.0.1</code> 向本机回环地址发四次 ICMP Echo 请求。传统工具 <code>ifconfig</code>、<code>netstat</code> 的用途相近。网络持久配置依发行版和网络管理器而异，<code>ifcfg-ens33</code> 属于传统 Fedora/RHEL 系配置示例。</p>
+<ul>
+<li>TCP 服务端依次用 <code>socket()</code>、<code>bind()</code>、<code>listen()</code>、<code>accept()</code>。<code>accept()</code> 返回一个已连接的描述符，用它来收发和关闭这次连接，监听描述符用于继续接收连接。客户端用 <code>socket()</code>、<code>connect()</code> 建立连接，读写结束后调用 <code>close()</code>。</li>
+<li>TCP 是字节流，一次读写可能只处理部分数据。应用协议要规定边界，例如逐行发送时读到换行才算一条。<code>read()</code> 返回 <code>0</code> 表示对方的发送方向已结束。UDP 按数据报收发，常用 <code>sendto()</code>、<code>recvfrom()</code>，无需监听、接受连接这两步。</li>
+</ul>
+<p>可在练习目录中运行 <code>python3 -m http.server 8000 --bind 127.0.0.1</code>，另开终端运行 <code>ss -ltn 'sport = :8000'</code> 观察监听，再运行 <code>curl -I http://127.0.0.1:8000/</code> 发出请求并查看 HTTP 响应头。回到服务端终端按 Ctrl+C 结束。</p>
+<h3 id="sub-48">定时器与信号</h3>
+<p><code>setitimer(ITIMER_REAL, &amp;timer, NULL)</code> 按经过的时间计时，到期向本进程发送 <code>SIGALRM</code>。若 <code>struct itimerval</code> 的 <code>it_value</code> 为 2 秒、<code>it_interval</code> 为 5 秒，约 2 秒后首次触发，之后约每 5 秒触发一次。把 <code>it_value</code> 设为零会关闭定时器，把 <code>it_interval</code> 设为零则只触发一次。<code>crontab</code> 用于按计划启动命令。</p>
+<p>用 <code>sigaction()</code> 在启动定时器前安装处理函数。处理函数可仅给 <code>volatile sig_atomic_t</code> 标志赋值，由主流程读取并处理。单线程程序也可先阻塞 <code>SIGALRM</code>，开启定时器后用 <code>sigwait()</code> 同步接收。模拟题第 14 题考前台作业的 Ctrl+C，终端向前台进程组发送 <code>SIGINT</code>。第 21 题用 <code>kill</code> 向指定 PID 发信号，默认发送 <code>SIGTERM</code>。</p>
+</section>
+<section aria-labelledby="sources"><h2 id="sources">按题回查课件</h2>
+<p>页码按对应课件 PDF 的第一页起算，供拿到课程原件后查阅。文件系统和权限各有两个版本，下表的页码分别以 73 页的《文件系统》和 26 页的《文件权限》为准。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>本卷题号</th>
+<th>回看哪一页</th>
+<th>对照题面时看什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–3、26–28</td>
+<td>第 1 章，第 14–17 页；第 28–33 页；第 5 章，第 4 页</td>
+<td>分时、多用户和多任务各在描述什么。准备问答时，把“操作系统提供哪些服务”“内核怎样实现”“Shell 怎样让人使用”各答一遍。</td>
+</tr>
+<tr>
+<td>6–7、19、23</td>
+<td>第 1 章，第 50–58 页及第 64 页</td>
+<td><code>date</code>、<code>uname -a</code>、发行版信息、<code>man</code> 和 root 提示符。</td>
+</tr>
+<tr>
+<td>4、8、10–11、18、20</td>
+<td>第 2 章，第 28–38 页及第 42–49 页</td>
+<td>inode 和目录项各存什么；怎样从工作目录回到主目录。第 47 页用 <code>help cd</code> 演示 Bash 内建帮助。</td>
+</tr>
+<tr>
+<td>6、12、16–18</td>
+<td>第 3 章，第 4–10 页；第 6 章，第 3 页、第 10 页、第 21–22 页；第 7 章，第 18 页</td>
+<td>第 6 章讲登录名、主目录、UID 和组。第 3 章列 <code>$USER</code>，第 7 章列 <code>LOGNAME</code>、<code>HOME</code>。角色 <code>u/g/o</code> 与同一角色下的 <code>r/w/x</code> 分两步看。</td>
+</tr>
+<tr>
+<td>13、30</td>
+<td>第 4 章，第 14–18 页及第 36–37 页</td>
+<td>对着模式图，从普通模式走一遍输入、选区、保存退出。手上实际按一次 <code>i</code>、<code>I</code>，看插入点的差别。</td>
+</tr>
+<tr>
+<td>14–15、21、24–25</td>
+<td>第 5 章，第 9 页、第 16 页、第 20–27 页</td>
+<td>守护进程、<code>top</code>、前台中断、挂起和恢复。<code>kill</code> 按 PID 发信号，<code>bg %1</code> 的 <code>1</code> 是作业号。</td>
+</tr>
+<tr>
+<td>5、9、22、29、4704、4710</td>
+<td>第 7 章，第 11 页、第 25–29 页、第 31–33 页；第 8 章，第 34 页</td>
+<td><code>$#</code> 和 <code>$$</code>、单引号中的 <code>$5</code>、追加与管道，以及 <code>source</code> 的执行环境。</td>
+</tr>
+<tr>
+<td>4705–4708</td>
+<td>第 2 章，第 54–56 页、第 64–66 页；第 8 章，第 3 页</td>
+<td>文件名是否匹配、条目是什么类型，是两个条件。对照 <code>touch</code>、<code>&gt;</code>、<code>mkdir -p</code> 在目标已经存在时的行为。</td>
+</tr>
+<tr>
+<td>4709、4711–4713</td>
+<td>第 8 章，第 4–7 页、第 17–25 页、第 36 页；Shell 编程讲稿</td>
+<td>看 <code>grep -F</code> 与 <code>-c</code> 如何配合、计数循环的上界、<code>read</code> 的数据来源。讲稿“条件测试（Test Command）”一节还解释了 <code>[ ... ]</code> 为什么需要空格。</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>用导图口述一道题。</strong> 参照课程思维导图，从“文件系统”的“目录项”和“索引节点”口述第 8 题，再沿“Bash 扩展”的“路径扩展”解释 4705 如何得到文件名。切到“命令、程序与进程”的“作业”和“信号”，说明第 14、24 题为什么要用不同的按键或命令。大图适合局部放大，本手册的答案也可以直接查表。</p>
+<p>需要对照另一版讲义时，可查49 页文件系统讲义的目录项示例，以及24 页权限讲义的权限权值表。</p>
+<p>模拟题编号、选项和上机要求出自模拟考试题。课程例题和命令说明对照了速成笔记 Markdown、速成笔记 HTML、课程统合笔记 Markdown及课程统合笔记 HTML。</p></section>
+<section aria-labelledby="practice"><h2 id="practice">课程编程练习</h2>
+<p>下面七道题来自课程原有练习。模拟卷编程题编号为 4704–4713，做题时按各自题面的输入、文件范围和输出格式检查。以下脚本片段用 Bash 运行。</p>
+<h3 id="sub-36">1. 时间查询</h3>
+<p>无需输入，按本地时间输出一行 <code>YYYY-MM-DD_HH:MM:SS</code>。日期和时间之间是下划线，小时用 24 小时制。一次调用即可取得全部字段，避免分开取值时正好跨秒。</p>
+<pre><code class="language-bash">date '+%Y-%m-%d_%H:%M:%S'
+</code></pre>
+<p>也可用 <code>date '+%F_%T'</code>。模拟题第 23 题只问查看系统时间的命令。</p>
+<h3 id="sub-37">2. 参数扩展</h3>
+<p>直接读取脚本执行环境中的 <code>CODE</code>、<code>SHELL</code>、<code>USER</code>、<code>PWD</code>、<code>HOME</code>、<code>LANG</code>、<code>PS1</code>、<code>PATH</code>，按这个顺序输出八行，每行形如 <code>$CODE='Hello, Linux'</code>。变量名之前的 <code>$</code> 和值两侧的单引号要原样输出，等号两边无空格。非交互脚本中 <code>PS1</code> 常为空，对应 <code>$PS1=''</code>。</p>
+<pre><code class="language-bash">for name in CODE SHELL USER PWD HOME LANG PS1 PATH; do
+    printf "\$%s='%s'\n" "$name" "${!name}"
+done
+</code></pre>
+<p><code>${!name}</code> 按 <code>name</code> 中存放的变量名取值。模拟题 4704 只输出固定的一行 <code>Price is $5</code>，连 <code>$5</code> 也原样输出。</p>
+<h3 id="sub-38">3. 参数提取</h3>
+<p>从命令行传入至少一个参数。输出五行，依次为参数个数、调用时的脚本名、首个参数、末个参数、全部参数（默认用空格连成一行）。调用 <code>./test.sh 123 4 5 'a b'</code> 时，个数为 <code>4</code>，末个参数为 <code>a b</code>，末行是 <code>123 4 5 a b</code>。</p>
+<pre><code class="language-bash">printf '%s\n' "$#" "$0" "$1" "${!#}" "$*"
+</code></pre>
+<p><code>${!#}</code> 用参数个数定位末个参数。<code>"$*"</code> 在这里负责生成一行，要把原参数逐个传给另一个命令时用 <code>"$@"</code>。模拟题 4711 和 4713 也用位置参数，但各收三个正整数，分别输出等差数列和盒子体积。</p>
+<h3 id="sub-39">4. 算术扩展</h3>
+<p>从标准输入同一行读入两个整数 <code>a b</code>，输出六行，行内以单空格分隔。依次是和、差、积、整数商、余数、乘方；三项比较；逻辑非、与、或；较小值、较大值；按位非、与、或、异或；左移、右移。按题目可计算的范围取值，例如 <code>b</code> 非零、指数非负、结果在整数范围内。Bash 会把带前导零的整数当作八进制，普通十进制输入可直接使用下例。</p>
+<pre><code class="language-bash">read -r a b
+printf '%s %s %s %s %s %s\n' "$((a+b))" "$((a-b))" "$((a*b))" "$((a/b))" "$((a%b))" "$((a**b))"
+printf '%s %s %s\n' "$((a&lt;b))" "$((a!=b))" "$((a&gt;=b))"
+printf '%s %s %s\n' "$((!a))" "$((a&amp;&amp;b))" "$((a||b))"
+printf '%s %s\n' "$((a&lt;b ? a : b))" "$((a&gt;b ? a : b))"
+printf '%s %s %s %s\n' "$((~a))" "$((a&amp;b))" "$((a|b))" "$((a^b))"
+printf '%s %s\n' "$((a&lt;&lt;b))" "$((a&gt;&gt;b))"
+</code></pre>
+<p>输入 <code>9 5</code> 时，第一行为 <code>14 4 45 1 4 59049</code>，最后一行为 <code>288 0</code>。模拟题 4712 从标准输入逐行读取，以 <code>-1</code> 结束，输出个数、最小值、最大值三行。4713 从命令行取长、宽、高，只输出一行乘积。</p>
+<h3 id="sub-40">5. 列举目录</h3>
+<p>在题面给出的 A、B、C 三个目录中依次列出 A 这一层的 <code>2025*.c</code> 文件（每行一个，带路径）；B 这一层的子目录本身（包括隐藏目录，长格式）；C 的非隐藏内容（递归、长格式、各层按大小降序）。三段之间各输出一行 <code>###</code>。下面用目录名 A、B、C，若题面从命令行传入它们，可分别用 <code>"$1"</code>、<code>"$2"</code>、<code>"$3"</code> 作为目录路径。</p>
+<pre><code class="language-bash">(
+    shopt -s nullglob dotglob
+    sources=()
+    for path in A/2025*.c; do
+        if [[ -f $path ]]; then
+            sources+=("$path")
+        fi
+    done
+    if ((${#sources[@]})); then
+        ls -1d -- "${sources[@]}" || exit
+    fi
+    printf '###\n'
+    directories=(B/*/)
+    if ((${#directories[@]})); then
+        ls -ld -- "${directories[@]}" || exit
+    fi
+    printf '###\n'
+    ls -lRS -- C
+)
+</code></pre>
+<p><code>nullglob</code> 让无匹配的模式展开成零项。<code>dotglob</code> 让 B 的枚举包括 <code>.git/</code> 和 <code>..cache/</code> 等隐藏目录，<code>B/*/</code> 仍排除 <code>.</code> 和 <code>..</code>。模拟题 4705 只列 <code>abc</code> 这一层的非隐藏 <code>.sh</code> 文件，每行形如 <code>abc/a1.sh</code>，没有分隔行。</p>
+<h3 id="sub-41">6. 路径扩展</h3>
+<p>无需标准输入。依次回显四组路径，每组一行，同组路径间用空格分隔。匹配 A 下主文件名以 <code>-test</code> 结尾的 <code>.sh</code>；B 下以 <code>s</code> 开头、再接恰好两个字符的 <code>.in</code>；C 下以 2010 至 2019 开头的 <code>.c</code>；当前目录的隐藏子目录（保留末尾 <code>/</code>）。</p>
+<pre><code class="language-bash">(
+    shopt -s nullglob
+    echo A/*-test.sh
+    echo B/s??.in
+    echo C/201[0-9]*.c
+    hidden_dirs=()
+    for path in .*/; do
+        if [[ $path != ./ &amp;&amp; $path != ../ ]]; then
+            hidden_dirs+=("$path")
+        fi
+    done
+    echo "${hidden_dirs[@]}"
+)
+</code></pre>
+<p><code>*</code> 可匹配零个或多个字符，<code>?</code> 恰好一个，<code>[0-9]</code> 匹配一个数字。前三项演示按名称匹配，任务若要求排除同名目录，可再用 <code>[[ -f $path ]]</code> 筛选。模拟题第 29 题问通配符的功能和用法。4705 与 4707 各筛一层文件，前者打印路径，后者执行复制。</p>
+<h3 id="sub-42">7. 文件操作</h3>
+<p>五个命令行参数依次是文件名 A、B、C、D、E，名字可能含空格。创建空文件 A，把 C 复制成 B，再把 C 改名为 D，最后删除 E。无需打印结果。B、D 的内容都应与原 C 相同。原题检查 inode，应在同一文件系统内操作，B 用新的独立目标文件，D 保留原 C 的 inode。</p>
+<pre><code class="language-bash">: &gt; "$1" &amp;&amp;
+    cp -T -- "$3" "$2" &amp;&amp;
+    mv -T -- "$3" "$4" &amp;&amp;
+    rm -- "$5"
+</code></pre>
+<p>GNU <code>cp</code> 和 <code>mv</code> 的 <code>-T</code> 把目标按给定路径名处理，双引号保护空格。<code>touch</code> 可创建不存在的空文件，重定向还可清空已有的普通文件。模拟题 4706 明确要求已有 <code>a.txt</code> 时也清空；4707 从目录 A 向目录 B 批量复制这一层的 <code>.c</code> 文件；4708 在目录 A 中建立子目录 B，按题面处理同名文件。</p>
+</section>
+<section aria-labelledby="paper"><h2 id="paper">模拟卷自测</h2>
+<p>括号内是题库号。笔试沿用原序号，上机题沿用原题库号。先写下答案，再到<a href="#written">笔试解析</a>或<a href="#bash-solutions">上机题解</a>核对。本地 OJ 关闭时，双击同目录的“双击启动服务器.bat”。</p>
+<h3 id="sub-1">判断题 · 1–5</h3>
+<p id="q4683"><strong>1（4683）</strong>　UNIX属于分时操作系统，Linux属于实时操作系统。</p>
+<p id="q4684"><strong>2（4684）</strong>　Linux属于多任务操作系统。</p>
+<p id="q4685"><strong>3（4685）</strong>　Linux属于多用户操作系统。</p>
+<p id="q4692"><strong>4（4692）</strong>　Linux文件分为字符文件、块文件两种类型。</p>
+<p id="q4693"><strong>5（4693）</strong>　Linux脚本中<code>$#</code>表示当前进程的ID。</p>
+<h3 id="sub-2">单选题 · 6–15</h3>
+<p id="q1955"><strong>6（1955）</strong>　命令行提示符以 <code>#</code> 结尾，通常表示什么？</p>
+<ul>
+<li>A　上一条命令执行成功</li>
+<li>B　当前是管理员(root)</li>
+<li>C　当前是普通用户</li>
+<li>D　Shell 正处于输入模式</li>
+</ul>
+<p id="q1959"><strong>7（1959）</strong>　<code>uname -a</code>主要显示什么信息?</p>
+<ul>
+<li>A　磁盘分区与挂载点</li>
+<li>B　CPU型号与核心数</li>
+<li>C　内核版本与系统架构</li>
+<li>D　发行版名称与版本</li>
+</ul>
+<p id="q1966"><strong>8（1966）</strong>　关于 <code>inode</code>，下列说法正确的是哪一项？</p>
+<ul>
+<li>A　<code>inode</code> 保存文件内容和文件名</li>
+<li>B　<code>inode</code>保存权限、大小、时间与数据块位置等元数据,不保存文件名</li>
+<li>C　每个目录只有一个<code>inode</code></li>
+<li>D　<code>inode</code> 保存文件名</li>
+</ul>
+<p id="q1982"><strong>9（1982）</strong>　要把命令输出追加到文件末尾（不清空原内容），应使用哪个符号？</p>
+<ul>
+<li>A　<code>&gt;&gt;</code></li>
+<li>B　<code>&gt;</code></li>
+<li>C　<code>&lt;</code></li>
+<li>D　<code>|</code></li>
+</ul>
+<p id="q1989"><strong>10（1989）</strong>　在任意目录下执行不带参数的 <code>cd</code>，会到哪里？</p>
+<ul>
+<li>A　根目录/</li>
+<li>B　上一次所在目录</li>
+<li>C　/tmp</li>
+<li>D　当前用户主目录</li>
+</ul>
+<p id="q1993"><strong>11（1993）</strong>　下列关于 Linux 文件名，说法正确的是哪一项？</p>
+<ul>
+<li>A　文件名不能以. 开头</li>
+<li>B　文件名最长32个字符</li>
+<li>C　文件名区分大小写</li>
+<li>D　文件名不能包含数字</li>
+</ul>
+<p id="q1995"><strong>12（1995）</strong>　八进制权限中，读、写、执行分别对应哪组数值？　<code>rwx</code></p>
+<ul>
+<li>A　<code>412</code></li>
+<li>B　<code>421</code></li>
+<li>C　<code>241</code></li>
+<li>D　<code>124</code></li>
+</ul>
+<p id="q2011"><strong>13（2011）</strong>　在 Vim 的普通模式下，要在光标所在字符之前开始输入，应按哪个键？</p>
+<ul>
+<li>A　<code>a</code></li>
+<li>B　<code>i</code></li>
+<li>C　<code>I</code></li>
+<li>D　<code>o</code></li>
+</ul>
+<p id="q2062"><strong>14（2062）</strong>　在前台运行一个死循环程序，要中止它应按什么？</p>
+<ul>
+<li>A　<code>Ctrl+D</code></li>
+<li>B　<code>Ctrl+S</code></li>
+<li>C　<code>Ctrl+Z</code></li>
+<li>D　<code>Ctrl+C</code></li>
+</ul>
+<p id="q2069"><strong>15（2069）</strong>　下列哪项最符合守护进程（daemon）的特征？</p>
+<ul>
+<li>A　只在图形界面运行</li>
+<li>B　有控制终端,随用户登录启动</li>
+<li>C　没有控制终端,在后台长期运行,名字常以d结尾</li>
+<li>D　必须是1号进程</li>
+</ul>
+<h3 id="sub-3">填空题 · 16–25</h3>
+<p id="q4686"><strong>16（4686）</strong>　Linux表示当前用户的环境变量名（ ____ ）</p>
+<p id="q4687"><strong>17（4687）</strong>　Linux表示当前登录名的环境变量（____）</p>
+<p id="q4688"><strong>18（4688）</strong>　Linux表示用户主目录的环境变量（____）</p>
+<p id="q4689"><strong>19（4689）</strong>　Linux查看系统参考手册的命令？</p>
+<p id="q4690"><strong>20（4690）</strong>　Linux查看Bash参考信息的内部命令？</p>
+<p id="q4691"><strong>21（4691）</strong>　Linux根据进程ID终止进程的命令（____）</p>
+<p id="q4694"><strong>22（4694）</strong>　Linux在当前Shell中执行脚本的命令（英文单词）？</p>
+<p id="q4695"><strong>23（4695）</strong>　Linux查看系统时间的命令？</p>
+<p id="q4696"><strong>24（4696）</strong>　Linux将任务改在后台运行的内部命令？</p>
+<p id="q4697"><strong>25（4697）</strong>　Linux动态显示系统负载和进程情况的命令？</p>
+<h3 id="sub-4">问答题 · 26–30</h3>
+<p id="q4698"><strong>26（4698）</strong>　简述操作系统的功能。</p>
+<p id="q4702"><strong>27（4702）</strong>　简述Linux 内核的功能。</p>
+<p id="q4703"><strong>28（4703）</strong>　简述Linux Shell的功能。</p>
+<p id="q4701"><strong>29（4701）</strong>　简述Bash路径名扩展（通配符）的功能和用法。</p>
+<p id="q4699"><strong>30（4699）</strong>　简述Vim的“模式”和用途。</p>
+<h3 id="sub-5">Bash 上机题 · 4704–4713</h3>
+<p>每题独立运行。标为“无输出”的题目由评测程序检查文件或目录；在自己的终端验证时，可以另开一条命令查看结果。</p>
+<h4 id="q4704">4704 · Bash价格输出</h4>
+<p><strong>输入</strong>　无输入。</p>
+<p><strong>要求</strong>　向标准输出写出一行。词间各一个空格，美元符号紧接数字 5，行尾有换行。</p>
+<p><strong>样例输出</strong></p>
+<pre><code class="language-text">Price is $5
+</code></pre>
+<p><a href="http://127.0.0.1:43871/#q4704">在 OJ 作答</a> · <a href="#a4704">核对 4704 题解</a></p>
+<h4 id="q4705">4705 · 列举子目录中的脚本文件</h4>
+<p><strong>输入</strong>　无输入。评测目录下已有 <code>abc/</code>。</p>
+<p><strong>要求</strong>　只列出 <code>abc/</code> 第一层中以 <code>.sh</code> 结尾的非隐藏文件，跳过子目录。每行一个路径，形如 <code>abc/文件名</code>，顺序同 <code>ls</code> 默认的名称顺序。</p>
+<p>若 <code>abc/</code> 含 <code>a1.sh</code>、<code>b2.sh</code>、<code>c3.sh</code>、<code>demo.c</code>、<code>.hidden.sh</code> 和子目录 <code>sub/</code>，应输出</p>
+<pre><code class="language-text">abc/a1.sh
+abc/b2.sh
+abc/c3.sh
+</code></pre>
+<p><a href="http://127.0.0.1:43871/#q4705">在 OJ 作答</a> · <a href="#a4705">核对 4705 题解</a></p>
+<h4 id="q4706">4706 · 创建空文件</h4>
+<p><strong>输入</strong>　无输入。</p>
+<p><strong>要求</strong>　无输出。使当前目录中的 <code>a.txt</code> 存在且长度为零，包括原本有内容的情况。</p>
+<p>样例执行前只有 <code>b1.txt</code>、<code>junk2.txt</code> 和 <code>sub/</code>。完成后，另行运行 <code>test -f a.txt &amp;&amp; test ! -s a.txt &amp;&amp; echo ok</code> 应看到 <code>ok</code>。</p>
+<p><a href="http://127.0.0.1:43871/#q4706">在 OJ 作答</a> · <a href="#a4706">核对 4706 题解</a></p>
+<h4 id="q4707">4707 · Bash复制C源文件</h4>
+<p><strong>输入</strong>　无输入。评测目录下有 <code>A/</code> 和空目录 <code>B/</code>。</p>
+<p><strong>要求</strong>　无输出。只复制 A 第一层中以 <code>.c</code> 结尾的文件，保留文件名和内容；文件名可能含空格。</p>
+<p>A 中若有 <code>a.c</code>、<code>b.c</code>、<code>note.txt</code>、<code>inc.h</code>，完成后 B 中仅有 <code>a.c</code> 和 <code>b.c</code>。</p>
+<p><a href="http://127.0.0.1:43871/#q4707">在 OJ 作答</a> · <a href="#a4707">核对 4707 题解</a></p>
+<h4 id="q4708">4708 · Bash创建目录</h4>
+<p><strong>输入</strong>　无输入。当前目录下已有 <code>A/</code>。</p>
+<p><strong>要求</strong>　无输出。<code>A/B</code> 是目录时保留其内容，是同名文件时替换成目录。保留 A 中的其他所有条目。</p>
+<p>A 起初为空时，完成后应存在目录 <code>A/B</code>。</p>
+<p><a href="http://127.0.0.1:43871/#q4708">在 OJ 作答</a> · <a href="#a4708">核对 4708 题解</a></p>
+<h4 id="q4709">4709 · 统计邮箱</h4>
+<p><strong>输入</strong>　无标准输入。读取当前目录的 <code>a.txt</code>，每行至多一个邮箱。</p>
+<p><strong>要求</strong>　输出一个整数，表示含有小写 <code>@sdu.edu.cn</code> 的邮箱数量。区分大小写，没有匹配项时输出 <code>0</code>。</p>
+<p><strong>样例文件内容</strong></p>
+<pre><code class="language-text">alice@sdu.edu.cn
+bob@qq.com
+carol@sdu.edu.cn
+</code></pre>
+<p><strong>样例输出</strong></p>
+<pre><code class="language-text">2
+</code></pre>
+<p><a href="http://127.0.0.1:43871/#q4709">在 OJ 作答</a> · <a href="#a4709">核对 4709 题解</a></p>
+<h4 id="q4710">4710 · 合并日志</h4>
+<p><strong>输入</strong>　无输入。已有 <code>a.log</code>、<code>b.log</code>、<code>c.log</code>。</p>
+<p><strong>要求</strong>　无输出。先把 a.log 的内容、再把 b.log 的内容追加到 c.log 末尾，保留 c.log 原内容。</p>
+<p>若三个文件分别含一行 <code>a1</code>、<code>b1</code>、<code>start</code>，各行都有换行，完成后 <code>c.log</code> 内容应为</p>
+<pre><code class="language-text">start
+a1
+b1
+</code></pre>
+<p><a href="http://127.0.0.1:43871/#q4710">在 OJ 作答</a> · <a href="#a4710">核对 4710 题解</a></p>
+<h4 id="q4711">4711 · Bash等差数列</h4>
+<p><strong>输入</strong>　通过命令行依次传入正整数 <code>a</code>、<code>b</code>、<code>c</code>，其中 <code>a &lt; b</code>，<code>c ≥ 1</code>。</p>
+<p><strong>要求</strong>　输出区间 <code>[a,b)</code> 中从 a 开始、公差为 c 的等差数列，每行一个整数。</p>
+<p>运行 <code>./test.sh 1 7 2</code> 应输出</p>
+<pre><code class="language-text">1
+3
+5
+</code></pre>
+<p><a href="http://127.0.0.1:43871/#q4711">在 OJ 作答</a> · <a href="#a4711">核对 4711 题解</a></p>
+<h4 id="q4712">4712 · Bash数值统计</h4>
+<p><strong>输入</strong>　从标准输入读取数据，每行一个正整数，最后一行为 <code>-1</code>。至少有一个正整数。</p>
+<p><strong>要求</strong>　输出三行，依次为数据的个数、最小值、最大值。结束标记 <code>-1</code> 不计入。</p>
+<p><strong>样例输入</strong></p>
+<pre><code class="language-text">4
+6
+2
+-1
+</code></pre>
+<p><strong>样例输出</strong></p>
+<pre><code class="language-text">3
+2
+6
+</code></pre>
+<p><a href="http://127.0.0.1:43871/#q4712">在 OJ 作答</a> · <a href="#a4712">核对 4712 题解</a></p>
+<h4 id="q4713">4713 · Bash盒子体积</h4>
+<p><strong>输入</strong>　通过命令行依次传入长、宽、高，均为正整数。</p>
+<p><strong>要求</strong>　输出一行整数，表示长方体的体积。</p>
+<p>运行 <code>./test.sh 2 3 5</code> 应输出</p>
+<pre><code class="language-text">30
+</code></pre>
+<p><a href="http://127.0.0.1:43871/#q4713">在 OJ 作答</a> · <a href="#a4713">核对 4713 题解</a></p>
+</section>
+<section aria-labelledby="written"><h2 id="written">笔试参考答案</h2>
+<p>判断题看整句话，单选题按原卷选项核对。填空题区分“变量名”和“命令名”。下表的题库号可点回题面。</p>
+<h3 id="sub-6">判断题 · 1–5</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>题号</th>
+<th>答案</th>
+<th>判断依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 · <a href="#q4683">4683</a></td>
+<td>错</td>
+<td>UNIX 是典型的分时系统。通用 Linux 也支持分时多任务。有实时调度策略，并不能保证所有任务都在规定时限内完成。</td>
+</tr>
+<tr>
+<td>2 · <a href="#q4684">4684</a></td>
+<td>对</td>
+<td>调度器让多个任务并发推进，即使只有一个 CPU 核心也能实现多任务。</td>
+</tr>
+<tr>
+<td>3 · <a href="#q4685">4685</a></td>
+<td>对</td>
+<td>多个用户可以同时登录，分别以自己的身份、权限使用系统资源。</td>
+</tr>
+<tr>
+<td>4 · <a href="#q4692">4692</a></td>
+<td>错</td>
+<td>字符设备和块设备只是两类。普通文件、目录、符号链接、FIFO（命名管道）、套接字也都是 Linux 文件类型。</td>
+</tr>
+<tr>
+<td>5 · <a href="#q4693">4693</a></td>
+<td>错</td>
+<td><code>$#</code> 是位置参数的个数。脚本里通常用 <code>$$</code> 表示运行它的 Shell 的 PID。</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="sub-7">单选题 · 6–15</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>题号</th>
+<th>选项</th>
+<th>怎样判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6 · <a href="#q1955">1955</a></td>
+<td>B</td>
+<td>提示符末尾的 <code>#</code> 通常表示 root，普通用户常见 <code>$</code>。提示符可定制，要核实身份可用 <code>id -u</code>，root 的 UID 是 0。</td>
+</tr>
+<tr>
+<td>7 · <a href="#q1959">1959</a></td>
+<td>C</td>
+<td><code>uname -a</code> 报告内核名称、发行号、机器架构等。要查 Ubuntu、Debian 等发行版的版本，读 <code>/etc/os-release</code>。</td>
+</tr>
+<tr>
+<td>8 · <a href="#q1966">1966</a></td>
+<td>B</td>
+<td>按考点选 B。inode 保存权限、大小、时间、数据位置等元数据，文件名在目录项中。C 的措辞有歧义：目录自身作为一个文件确有自己的 inode，而其中的各个目录项可以指向不同的 inode。</td>
+</tr>
+<tr>
+<td>9 · <a href="#q1982">1982</a></td>
+<td>A</td>
+<td><code>&gt;&gt;</code> 在末尾追加。默认设置下，<code>&gt;</code> 打开已有文件时会先清空它。</td>
+</tr>
+<tr>
+<td>10 · <a href="#q1989">1989</a></td>
+<td>D</td>
+<td>不带参数的 <code>cd</code> 返回 <code>$HOME</code>。去根目录要写 <code>cd /</code>，回上一次的目录用 <code>cd -</code>。</td>
+</tr>
+<tr>
+<td>11 · <a href="#q1993">1993</a></td>
+<td>C</td>
+<td>典型 Linux 文件系统区分大小写，<code>Lab</code> 和 <code>lab</code> 可并存。文件名可以含数字，也能以点开头。</td>
+</tr>
+<tr>
+<td>12 · <a href="#q1995">1995</a></td>
+<td>B</td>
+<td>同一组内读、写、执行的权值依次是 <code>4</code>、<code>2</code>、<code>1</code>。选项 <code>421</code> 给的是三个权值；完整的一组 <code>rwx</code> 相加得 <code>7</code>。</td>
+</tr>
+<tr>
+<td>13 · <a href="#q2011">2011</a></td>
+<td>B</td>
+<td>小写 <code>i</code> 在光标处、当前字符之前插入。<code>a</code> 在字符之后，<code>I</code> 到本行首个非空白字符前，<code>o</code> 在下一行另起一行。</td>
+</tr>
+<tr>
+<td>14 · <a href="#q2062">2062</a></td>
+<td>D</td>
+<td>默认终端设置下 <code>Ctrl+C</code> 向前台进程组发送 <code>SIGINT</code>，其默认动作是终止。<code>Ctrl+Z</code> 请求暂停，可以恢复。</td>
+</tr>
+<tr>
+<td>15 · <a href="#q2069">2069</a></td>
+<td>C</td>
+<td>传统守护进程脱离控制终端，常在后台长期提供服务。名称以 <code>d</code> 结尾是一种习惯，PID 并不固定。</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="sub-8">填空题 · 16–25</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>题号</th>
+<th>填入</th>
+<th>核对用法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16 · <a href="#q4686">4686</a></td>
+<td><code>USER</code></td>
+<td>通常由登录环境设置。题目问变量名，填 <code>USER</code>；在命令中取值写 <code>"$USER"</code>。查询有效用户可用 <code>id -un</code>。</td>
+</tr>
+<tr>
+<td>17 · <a href="#q4687">4687</a></td>
+<td><code>LOGNAME</code></td>
+<td>登录名对应 <code>LOGNAME</code>，常与 <code>USER</code> 的值相同。第 6 章命令 <code>useradd -m LOGIN</code> 里的 <code>LOGIN</code> 是待填的账号名；第 7 章列出的环境变量才拼作 <code>LOGNAME</code>。</td>
+</tr>
+<tr>
+<td>18 · <a href="#q4688">4688</a></td>
+<td><code>HOME</code></td>
+<td>当前用户主目录的路径，可用 <code>printf '%s\n' "$HOME"</code> 查看。</td>
+</tr>
+<tr>
+<td>19 · <a href="#q4689">4689</a></td>
+<td><code>man</code></td>
+<td>例 <code>man ls</code> 查看用户命令，<code>man 2 read</code> 查看系统调用。</td>
+</tr>
+<tr>
+<td>20 · <a href="#q4690">4690</a></td>
+<td><code>help</code></td>
+<td>Bash 内建帮助，如 <code>help cd</code>、<code>help read</code>。</td>
+</tr>
+<tr>
+<td>21 · <a href="#q4691">4691</a></td>
+<td><code>kill</code></td>
+<td><code>kill PID</code> 默认发送 <code>SIGTERM</code>，给进程处理退出的机会。</td>
+</tr>
+<tr>
+<td>22 · <a href="#q4694">4694</a></td>
+<td><code>source</code></td>
+<td>题目要求英文单词。<code>source ./env.sh</code> 在当前 Bash 中执行，<code>.</code> 是同义写法。</td>
+</tr>
+<tr>
+<td>23 · <a href="#q4695">4695</a></td>
+<td><code>date</code></td>
+<td><code>date</code> 查看当前日期和时间，<code>time 命令</code> 测量命令耗时。</td>
+</tr>
+<tr>
+<td>24 · <a href="#q4696">4696</a></td>
+<td><code>bg</code></td>
+<td>在支持作业控制的交互式 Shell 中，<code>Ctrl+Z</code> 暂停前台作业后，<code>bg %1</code> 可让 1 号作业转到后台继续运行。</td>
+</tr>
+<tr>
+<td>25 · <a href="#q4697">4697</a></td>
+<td><code>top</code></td>
+<td><code>top</code> 持续刷新系统负载和进程信息，按 <code>q</code> 退出。<code>ps</code> 只给出查询时的快照。</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="sub-9">问答题 · 26–30</h3>
+<h4 id="sub-10">26 · 操作系统的功能（<a href="#q4698">4698</a>）</h4>
+<p>操作系统统一管理硬件和软件资源，并为用户和应用程序提供使用这些资源的接口。它调度处理器、分配和保护内存，管理文件、外存及输入输出设备，协调多个程序共享资源。应用可以通过系统调用访问文件或设备，用户可以通过命令行或图形界面操作计算机。</p>
+<h4 id="sub-11">27 · Linux 内核的功能（<a href="#q4702">4702</a>）</h4>
+<p>可以按五类对象作答。内核调度进程和线程使用 CPU，并提供进程间通信机制；管理物理内存和虚拟内存；通过文件系统组织和访问数据；通过设备驱动管理输入输出；通过网络协议栈收发数据。它以系统调用向用户态程序开放这些服务。例如应用调用 <code>read()</code> 时，内核会检查访问条件并完成相应的读取。</p>
+<h4 id="sub-12">28 · Linux Shell 的功能（<a href="#q4703">4703</a>）</h4>
+<p>Shell 是运行在用户态的命令解释器，也是脚本语言的执行环境。它读取和解析命令，展开变量与通配符，设置重定向和管道，执行内建命令或启动外部程序。在脚本中还可以用条件、循环等结构组织多条命令。例如执行 <code>ls *.sh &gt; list.txt</code> 时，Bash 先展开文件名、设置输出去向，再运行 <code>ls</code>。</p>
+<h4 id="sub-13">29 · Bash 路径名扩展（<a href="#q4701">4701</a>）</h4>
+<p>Bash 在执行命令之前，把未引用的模式展开为匹配的路径名。<code>*</code> 匹配同一层内零个或多个字符，<code>?</code> 匹配一个字符，<code>[abc]</code> 匹配集合中的一个字符。<code>src/[ab]?.c</code> 可以匹配 <code>src/a1.c</code>、<code>src/bx.c</code>，而 <code>src/a12.c</code> 多了一个字符。普通的 <code>*</code> 不跨 <code>/</code>，默认也不匹配文件名开头的点。把模式整个写进引号会保留字面量；在 Bash 默认设置下，找不到匹配项时模式也会原样保留。</p>
+<h4 id="sub-14">30 · Vim 的模式和用途（<a href="#q4699">4699</a>）</h4>
+<p>同一个键在不同模式下有不同用途。普通模式用于移动、删除、复制和粘贴，如 <code>dd</code> 删除当前行。按 <code>i</code> 进入插入模式后，按键录入文本；按 <code>Esc</code> 回到普通模式。普通模式下按 <code>:</code> 进入命令行模式，输入 <code>wq</code> 并按回车可保存退出。Vim 还提供可视模式，按 <code>v</code> 或 <code>V</code> 选中字符或整行，再对选区操作。</p>
+</section>
+<section aria-labelledby="bash-solutions"><h2 id="bash-solutions">Bash 上机题解</h2>
+<p>每段代码都是一题的脚本正文，可单独存为 <code>test.sh</code>，用 <code>bash test.sh</code> 运行。只有 4711 和 4713 通过命令行传数，4712 从标准输入逐行读取。其余题直接使用题面给的文本、文件或目录。</p>
+<h3 id="a4704">4704 · Bash价格输出</h3>
+<p><a href="#q4704">查看题面</a>　把价格当成固定文本。如果写成 <code>"Price is $5"</code>，Bash 会把 <code>$5</code> 当作第五个命令行参数。</p>
+<pre><code class="language-bash">printf '%s\n' 'Price is $5'
+</code></pre>
+<p><code>%s</code> 输出单引号中的原文，<code>\n</code> 补上题目要求的行尾换行。</p>
+<h3 id="a4705">4705 · 列举子目录中的脚本文件</h3>
+<p><a href="#q4705">查看题面</a>　用 <code>abc/*.sh</code> 选中直接位于 <code>abc</code> 下、名字以 <code>.sh</code> 结尾的非隐藏条目，再逐个判断是不是普通文件。</p>
+<pre><code class="language-bash">shopt -s nullglob
+for file in abc/*.sh; do
+    if [[ -f "$file" ]]; then
+        printf '%s\n' "$file"
+    fi
+done
+</code></pre>
+<p>Bash 按当前区域设置的名称顺序展开模式，<code>printf</code> 每个路径占一行。即使有叫 <code>tools.sh</code> 的目录，也不会列出它或进入它。没有匹配项时，<code>nullglob</code> 让循环执行零次。</p>
+<h3 id="a4706">4706 · 创建空文件</h3>
+<p><a href="#q4706">查看题面</a>　题目要求“最后是空文件”，已有内容也必须清空。</p>
+<pre><code class="language-bash">: &gt; a.txt
+</code></pre>
+<p>在 Bash 默认设置下，<code>&gt;</code> 会创建或截断文件；<code>:</code> 是不产生输出的内建命令。<code>touch a.txt</code> 会保留原有内容。样例中的 <code>echo ok</code> 是验收用的命令，提交的脚本应保持静默。</p>
+<h3 id="a4707">4707 · Bash复制C源文件</h3>
+<p><a href="#q4707">查看题面</a>　遍历 A 的第一层。题面没有排除点文件，这里也复制 <code>.hidden.c</code>；同名后缀的目录和更深一层的文件都会跳过。</p>
+<pre><code class="language-bash">shopt -s nullglob dotglob
+for file in A/*.c; do
+    if [[ -f "$file" ]]; then
+        cp -- "$file" B/
+    fi
+done
+</code></pre>
+<p><code>dotglob</code> 让星号也能匹配开头的点，<code>nullglob</code> 处理没有 C 文件的情况。<code>"$file"</code> 把 <code>A/two words.c</code> 作为一个参数交给 <code>cp</code>，目标是题面已经建好的 <code>B/</code>。</p>
+<h3 id="a4708">4708 · Bash创建目录</h3>
+<p><a href="#q4708">查看题面</a>　先判断 <code>A/B</code> 的类型。它已经是目录时，里面可能有需要保留的文件。</p>
+<pre><code class="language-bash">if [[ ! -d A/B ]]; then
+    rm -f -- A/B &amp;&amp; mkdir -- A/B
+fi
+</code></pre>
+<p>目标不存在时，<code>rm -f</code> 正常返回，随后创建目录。有同名普通文件时只删除该文件；已有目录时整个分支都跳过。单独写 <code>mkdir -p A/B</code> 不能替换已有的普通文件。</p>
+<h3 id="a4709">4709 · 统计邮箱</h3>
+<p><a href="#q4709">查看题面</a>　每行至多一个邮箱，题目要求查找小写的固定文本 <code>@sdu.edu.cn</code>。因此匹配行数就是所求数量。</p>
+<pre><code class="language-bash">grep -Fc -- '@sdu.edu.cn' a.txt || [[ $? == 1 ]]
+</code></pre>
+<p><code>-F</code> 按字面匹配，两个点都只匹配点本身。<code>-c</code> 输出行数。零匹配时 <code>grep</code> 已经输出 <code>0</code>，退出状态为 <code>1</code>；右侧将这一种情况视为正常完成，读取错误仍然会失败。</p>
+<h3 id="a4710">4710 · 合并日志</h3>
+<p><a href="#q4710">查看题面</a>　文件内容按命令行给出的顺序读取，追加符号只写一次。</p>
+<pre><code class="language-bash">cat -- a.log b.log &gt;&gt; c.log
+</code></pre>
+<p>顺序是 <code>c.log</code> 原内容、<code>a.log</code>、<code>b.log</code>。<code>cat</code> 按原字节连接文件，不额外插入标题、空行或换行符。</p>
+<h3 id="a4711">4711 · Bash等差数列</h3>
+<p><a href="#q4711">查看题面</a>　<code>a</code> 是第一个输出值，<code>b</code> 是不包含的上界。从起点开始，每输出一次就加上公差。</p>
+<pre><code class="language-bash">start=$((10#$1))
+stop=$((10#$2))
+step=$((10#$3))
+for ((n = start; n &lt; stop; n += step)); do
+    printf '%s\n' "$n"
+done
+</code></pre>
+<p><code>bash test.sh 1 7 2</code> 依次输出 <code>1</code>、<code>3</code>、<code>5</code>，各占一行。下一项等于 <code>7</code> 时，条件 <code>n &lt; stop</code> 已经不成立。<code>10#</code> 指明按十进制读参数，例如 <code>08</code> 表示八。</p>
+<h3 id="a4712">4712 · Bash数值统计</h3>
+<p><a href="#q4712">查看题面</a>　先识别结束标记，再更新个数和极值。所有有效数据都是正数，若把最小值直接初始化为零，之后就永远不会得到正确的最小值。</p>
+<pre><code class="language-bash">count=0
+while IFS= read -r value || [[ -n $value ]]; do
+    if [[ $value == -1 ]]; then
+        break
+    fi
+    number=$((10#$value))
+    if ((count == 0)); then
+        min=$number
+        max=$number
+    else
+        if ((number &lt; min)); then min=$number; fi
+        if ((number &gt; max)); then max=$number; fi
+    fi
+    ((count += 1))
+done
+printf '%s\n' "$count" "$min" "$max"
+</code></pre>
+<p>第一笔数据同时给 <code>min</code>、<code>max</code> 赋值。即使只输入 <code>8</code> 和 <code>-1</code>，也应分别输出 <code>1</code>、<code>8</code>、<code>8</code> 三行。第 8 章课件第 36 页的例题以 <code>0</code> 结束，还求次大值、次小值。本题以 <code>-1</code> 结束，输出只含个数、最小值、最大值，不加提示语。</p>
+<h3 id="a4713">4713 · Bash盒子体积</h3>
+<p><a href="#q4713">查看题面</a>　长、宽、高分别在 <code>$1</code>、<code>$2</code>、<code>$3</code>。在算术扩展里相乘，外层 <code>printf</code> 输出十进制结果和换行。</p>
+<pre><code class="language-bash">printf '%s\n' "$((10#$1 * 10#$2 * 10#$3))"
+</code></pre>
+<p><code>bash test.sh 2 3 5</code> 输出 <code>30</code>。写成 <code>echo "$1*$2*$3"</code> 只会得到字符串 <code>2*3*5</code>。</p>
+</section></article></main></div>
+<script>
+const nav=document.getElementById('nav');
+const mobile=document.querySelector('.mobile');
+document.getElementById('mobile-nav').replaceChildren(...Array.from(nav.children,node=>node.cloneNode(true)));
+mobile.addEventListener('click',event=>{if(event.target.closest('a'))mobile.open=false;});
+const sections=[...document.querySelectorAll('article>section')];
+for(const part of sections){
+ const heading=part.querySelector('h2');
+ if(['paper','written','bash-solutions'].includes(heading.id)){
+  const jump=document.createElement('nav');jump.className='section-nav';jump.setAttribute('aria-label',heading.textContent+'题型导航');
+  for(const sub of part.querySelectorAll('h3')){const a=document.createElement('a');a.href='#'+sub.id;a.textContent=sub.textContent.split(' · ')[0];jump.append(a);}
+  heading.after(jump);
+ }
+ const back=document.createElement('a');back.className='toplink';back.href='#map';back.textContent='返回考点索引 ↑';part.append(back);
+}
+let waiting=false;function markCurrent(){let id='map';for(const part of sections){if(part.getBoundingClientRect().top>window.innerHeight*.28)break;id=part.querySelector('h2').id;}for(const a of nav.querySelectorAll('a')){if(a.hash==='#'+id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');}waiting=false;}
+window.addEventListener('scroll',()=>{if(!waiting){waiting=true;window.requestAnimationFrame(markCurrent);}}, {passive:true});markCurrent();
+</script>
+</body></html>
